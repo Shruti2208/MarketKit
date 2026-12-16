@@ -39,6 +39,7 @@ internal val PreviewStoreActions = StoreActions(
     selectBrand = {},
     selectAppearance = {},
     show = {},
+    openProduct = {},
     toggleSaved = {},
     add = {},
 )
@@ -61,6 +62,7 @@ private val PreviewCatalogueActions = CatalogueActions(
     selectSort = {},
     showSavedOnly = {},
     resetFilters = {},
+    openProduct = {},
     toggleSaved = {},
     add = {},
 )

@@ -3,9 +3,9 @@
 MarketKit is a fictional, multi-brand commerce platform built with Kotlin and Jetpack Compose. Bloom, Mono and Volt share one design system across light and dark appearances.
 
 - **Studio** is an interactive sample of buttons, text fields, cards and badges. Switch brand and appearance without leaving the preview.
-- **Store** has a native Home screen for each brand, with promotions, categories, featured products, saved products and a basket preview. Its dedicated Catalogue supports search, category filters, sorting and quick add.
+- **Store** has a native Home screen for each brand, with promotions, categories, featured products, saved products and a basket preview. Its Catalogue supports search, filters, sorting and quick add. Product Details adds a photo gallery, availability, quantity selection and a basket action.
 
-Store Home captures for [Bloom](docs/screenshots/store/bloom-home.png), [Mono](docs/screenshots/store/mono-home.png), and [Volt](docs/screenshots/store/volt-home.png). The [Catalogue captures](docs/screenshots/catalogue) show all three brands in light and dark mode.
+Store Home captures for [Bloom](docs/screenshots/store/bloom-home.png), [Mono](docs/screenshots/store/mono-home.png), and [Volt](docs/screenshots/store/volt-home.png). The [Catalogue](docs/screenshots/catalogue) and [Product Details](docs/screenshots/details) captures show all three brands in light and dark mode.
 
 ![Bloom, Mono and Volt in light and dark appearances on the Android emulator](docs/screenshots/studio/comparison.png)
 
@@ -20,7 +20,7 @@ Open the repository in Android Studio with JDK 17 and Android SDK platform 37 in
 
 ### Android Studio previews
 
-Select the **debug** build variant, open [StoreScreenPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/StoreScreenPreviews.kt) or [StudioScreenPreviews.kt](apps/studio/src/debug/kotlin/dev/marketkit/studio/preview/StudioScreenPreviews.kt), and choose **Split** or **Design**. Each screen has six Compose previews covering Bloom, Mono and Volt in light and dark mode. Run the Store app to try search, filters and basket interactions.
+Select the **debug** build variant, open [StoreScreenPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/StoreScreenPreviews.kt), [ProductDetailsPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/ProductDetailsPreviews.kt) or [StudioScreenPreviews.kt](apps/studio/src/debug/kotlin/dev/marketkit/studio/preview/StudioScreenPreviews.kt), and choose **Split** or **Design**. Each screen has six Compose previews covering Bloom, Mono and Volt in light and dark mode. Run the Store app to try search, filters and basket interactions.
 
 ### Source layout
 
@@ -28,6 +28,7 @@ Select the **debug** build variant, open [StoreScreenPreviews.kt](apps/store/src
 | --- | --- |
 | [Store `home/`](apps/store/src/main/kotlin/dev/marketkit/store/home) | Home, its header, promotion and featured products |
 | [Store `catalogue/`](apps/store/src/main/kotlin/dev/marketkit/store/catalogue) | Catalogue screen, filters, sorting and query state |
+| [Store `details/`](apps/store/src/main/kotlin/dev/marketkit/store/details) | Product gallery, information and add-to-basket UI |
 | [Store `product/`](apps/store/src/main/kotlin/dev/marketkit/store/product) | Product UI shared by Home and Catalogue |
 | [Store `navigation/`](apps/store/src/main/kotlin/dev/marketkit/store/navigation) | Routes, bottom navigation and app-level dialogs |
 | [Store `state/`](apps/store/src/main/kotlin/dev/marketkit/store/state) and [`data/`](apps/store/src/main/kotlin/dev/marketkit/store/data) | App state, actions and local product data |

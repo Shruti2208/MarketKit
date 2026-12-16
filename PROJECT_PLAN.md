@@ -43,4 +43,10 @@ Step 2 ends at Store Home. Catalogue work begins in Step 3.
 
 The Product Catalogue is a dedicated Navigation Compose destination. The Home search entry opens the Catalogue search field, and category tiles open prefiltered results. Buyers can sort by price or name, filter to saved products, clear empty results and add products to their brand’s basket.
 
-The Catalogue and Home share the product card, brand theme and local product fixtures. `StoreScreenPreviews.kt` contains six Catalogue Compose previews for Bloom, Mono and Volt in light and dark mode. Product Details and the full Basket remain separate milestones.
+The Catalogue and Home share the product card, brand theme and local product fixtures. `StoreScreenPreviews.kt` contains six Catalogue Compose previews for Bloom, Mono and Volt in light and dark mode. The catalogue links into Product Details in Step 4.
+
+## Step 4 handoff
+
+Product cards on Home and Catalogue open a dedicated Product Details route. The screen shows a full product photo and a swipeable close-up crop, stock and pricing, a quantity stepper, saved and share actions, and an expandable description. The basket action uses the selected quantity and enforces the fixture stock limit. The existing basket preview remains available after adding items.
+
+`ProductDetailsPreviews.kt` defines six Compose previews for Bloom, Mono and Volt in light and dark mode. The full Basket screen is Step 5.

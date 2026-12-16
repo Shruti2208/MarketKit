@@ -50,6 +50,7 @@ internal class CatalogueActions(
     val selectSort: (CatalogueSort) -> Unit,
     val showSavedOnly: (Boolean) -> Unit,
     val resetFilters: () -> Unit,
+    val openProduct: (String) -> Unit,
     val toggleSaved: (String) -> Unit,
     val add: (String) -> Unit,
 )
@@ -60,6 +61,7 @@ internal fun ProductCatalogue(
     state: CatalogueState,
     saved: Set<String>,
     actions: CatalogueActions,
+    basket: Map<String, Int> = emptyMap(),
 ) {
     val store = storefronts.getValue(brand)
     val spacing = MarketKitTheme.spacing
@@ -122,8 +124,10 @@ internal fun ProductCatalogue(
                             product = product,
                             saved = product.id in saved,
                             onSave = { actions.toggleSaved(product.id) },
+                            onOpen = { actions.openProduct(product.id) },
                             add = { actions.add(product.id) },
                             compactAction = true,
+                            canAdd = (basket[product.id] ?: 0) < product.stock,
                         )
                     }
                 }

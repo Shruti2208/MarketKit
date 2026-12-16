@@ -145,8 +145,10 @@ internal fun ProductGrid(products: List<Product>, state: StoreState, actions: St
                         product,
                         product.id in state.saved,
                         onSave = { actions.toggleSaved(product.id) },
+                        onOpen = { actions.openProduct(product.id) },
                         add = { actions.add(product.id) },
                         modifier = Modifier.weight(1f),
+                        canAdd = (state.basket[product.id] ?: 0) < product.stock,
                     )
                 }
                 if (row.size < columns) Spacer(Modifier.weight(1f))

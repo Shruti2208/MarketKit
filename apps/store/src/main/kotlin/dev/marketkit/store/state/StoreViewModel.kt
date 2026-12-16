@@ -5,6 +5,7 @@ import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import dev.marketkit.store.catalogue.CatalogueSort
 import dev.marketkit.store.catalogue.CatalogueState
+import dev.marketkit.store.data.storefronts
 import dev.marketkit.tokens.MarketKitBrand
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -63,9 +64,19 @@ internal class StoreViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun add(id: String) {
-        state.update {
-            val basket = it.basket + (id to ((it.basket[id] ?: 0) + 1))
-            it.copy(baskets = it.baskets + (it.brand to basket))
+        addQuantity(id, 1)
+    }
+
+    fun addQuantity(id: String, quantity: Int): Boolean {
+        if (quantity <= 0) return false
+        while (true) {
+            val current = state.value
+            val product = storefronts.getValue(current.brand).products.firstOrNull { it.id == id } ?: return false
+            val existing = current.basket[id] ?: 0
+            if (quantity > product.stock - existing) return false
+            val basket = current.basket + (id to existing + quantity)
+            val next = current.copy(baskets = current.baskets + (current.brand to basket))
+            if (state.compareAndSet(current, next)) return true
         }
     }
 }

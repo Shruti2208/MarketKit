@@ -13,6 +13,8 @@ internal data class Product(
     val category: String,
     val pence: Int,
     val image: Int,
+    val stock: Int = 10,
+    val unitsPerPack: Int = 1,
 )
 
 internal data class Storefront(
@@ -42,7 +44,7 @@ internal val storefronts = mapOf(
         "Naturally better.", "Search groceries", "Fresh, organic groceries",
         "Seasonal produce, handpicked for you.", "Shop now", R.drawable.hero_bloom, "Today’s picks",
         listOf(
-            Product("avocado", "Organic avocados", "Pack of 2", "Fruit & veg", 350, R.drawable.avocado),
+            Product("avocado", "Organic avocados", "Pack of 2", "Fruit & veg", 350, R.drawable.avocado, unitsPerPack = 2),
             Product("strawberry", "British strawberries", "400 g", "Berries", 275, R.drawable.strawberry),
             Product("tomato", "Vine tomatoes", "250 g", "Salad", 180, R.drawable.tomato),
             Product("blueberry", "Blueberries", "150 g", "Organic", 250, R.drawable.blueberry),

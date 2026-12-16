@@ -10,6 +10,7 @@ internal class StoreActions(
     val selectBrand: (MarketKitBrand) -> Unit,
     val selectAppearance: (Appearance) -> Unit,
     val show: (StoreSheet?) -> Unit,
+    val openProduct: (String) -> Unit,
     val toggleSaved: (String) -> Unit,
     val add: (String) -> Unit,
 )

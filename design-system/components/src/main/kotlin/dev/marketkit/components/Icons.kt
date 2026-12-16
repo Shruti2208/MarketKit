@@ -39,6 +39,7 @@ enum class MkGlyph(internal val data: String, internal val directional: Boolean 
     Check("M4,12 L9,17 L20,6"),
     Sort("M4,7 H20 M8,12 H16 M11,17 H13"),
     Filter("M3,6 H10 M14,6 H21 M10,4 V8 M14,4 V8 M3,12 H15 M19,12 H21 M15,10 V14 M19,10 V14 M3,18 H7 M11,18 H21 M7,16 V20 M11,16 V20"),
+    Share("M7,12 L17,6 M7,12 L17,18 M8,12 A3,3 0 1,1 2,12 A3,3 0 1,1 8,12 M22,5 A3,3 0 1,1 16,5 A3,3 0 1,1 22,5 M22,19 A3,3 0 1,1 16,19 A3,3 0 1,1 22,19"),
     Lock("M5,10 H19 V21 H5 Z M8,10 V7 A4,4 0 0,1 16,7 V10 M12,14 V17"),
 }
 

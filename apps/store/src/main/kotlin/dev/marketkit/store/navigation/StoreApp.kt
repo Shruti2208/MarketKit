@@ -1,28 +1,46 @@
 package dev.marketkit.store.navigation
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import dev.marketkit.store.catalogue.CatalogueActions
 import dev.marketkit.store.catalogue.ProductCatalogue
+import dev.marketkit.store.data.price
+import dev.marketkit.store.data.storefronts
+import dev.marketkit.store.details.ProductDetails
+import dev.marketkit.store.details.ProductDetailsActions
+import dev.marketkit.store.details.ProductUnavailable
 import dev.marketkit.store.home.StoreHome
 import dev.marketkit.store.state.StoreActions
 import dev.marketkit.store.state.StoreDestination
+import dev.marketkit.store.state.StoreSheet
 import dev.marketkit.store.state.StoreState
 import dev.marketkit.store.state.StoreViewModel
 
+private const val ProductId = "productId"
+private const val DetailsRoute = "product/{$ProductId}"
+
 @Composable
 internal fun StoreApp(state: StoreState, model: StoreViewModel) {
+    val context = LocalContext.current
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val currentSection = StoreDestination.entries.firstOrNull { it.name == entry?.destination?.route } ?: StoreDestination.Home
-    val actions = remember(model, nav) {
+    val openProduct: (String) -> Unit = remember(nav) { { id ->
+        nav.navigate("product/${Uri.encode(id)}") { launchSingleTop = true }
+    } }
+    val actions = remember(model, nav, openProduct) {
         fun navigate(section: StoreDestination) {
             nav.navigate(section.name) {
                 popUpTo(nav.graph.findStartDestination().id)
@@ -48,11 +66,12 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel) {
             },
             selectAppearance = model::selectAppearance,
             show = model::show,
+            openProduct = openProduct,
             toggleSaved = model::toggleSaved,
             add = model::add,
         )
     }
-    val catalogueActions = remember(model, nav) {
+    val catalogueActions = remember(model, nav, openProduct) {
         CatalogueActions(
             back = { nav.popBackStack() },
             search = model::setCatalogueQuery,
@@ -61,17 +80,45 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel) {
             selectSort = model::setCatalogueSort,
             showSavedOnly = model::setSavedOnly,
             resetFilters = model::clearCatalogueFilters,
+            openProduct = openProduct,
             toggleSaved = model::toggleSaved,
             add = model::add,
         )
     }
     val currentState by rememberUpdatedState(state)
-    StoreFrame(state, currentSection, actions) {
+    StoreFrame(state, currentSection, actions, showNavigation = entry?.destination?.route != DetailsRoute) {
         NavHost(nav, startDestination = StoreDestination.Home.name) {
             composable(StoreDestination.Home.name) { StoreHome(currentState, actions) }
             composable(StoreDestination.Saved.name) { StoreHome(currentState, actions, savedOnly = true) }
             composable(StoreDestination.Explore.name) {
-                ProductCatalogue(currentState.brand, currentState.catalogue, currentState.saved, catalogueActions)
+                ProductCatalogue(currentState.brand, currentState.catalogue, currentState.saved, catalogueActions, currentState.basket)
+            }
+            composable(DetailsRoute, arguments = listOf(navArgument(ProductId) { type = NavType.StringType })) { destination ->
+                val id = destination.arguments?.getString(ProductId)
+                val products = storefronts.getValue(currentState.brand).products
+                val product = products.firstOrNull { it.id == id }
+                if (product == null) {
+                    ProductUnavailable { nav.popBackStack() }
+                } else {
+                    ProductDetails(
+                        product = product,
+                        saved = product.id in currentState.saved,
+                        basketQuantity = currentState.basket[product.id] ?: 0,
+                        actions = ProductDetailsActions(
+                            back = { nav.popBackStack() },
+                            toggleSaved = { model.toggleSaved(product.id) },
+                            share = {
+                                val share = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_TEXT, "${product.name} · ${price(product.pence)} on ${currentState.brand.name}")
+                                }
+                                context.startActivity(Intent.createChooser(share, "Share product"))
+                            },
+                            add = { count -> model.addQuantity(product.id, count) },
+                            viewBasket = { model.show(StoreSheet.Basket) },
+                        ),
+                    )
+                }
             }
         }
     }
