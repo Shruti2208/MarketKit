@@ -1,12 +1,12 @@
 package dev.marketkit.store
 
 import android.app.Application
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import dev.marketkit.tokens.MarketKitBrand
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import androidx.core.content.edit
 
 internal enum class Appearance { System, Light, Dark }
 internal enum class HomeSection { Home, Explore, Saved }
@@ -17,9 +17,7 @@ internal data class StoreState(
     val appearance: Appearance,
     val baskets: Map<MarketKitBrand, Map<String, Int>> = emptyMap(),
     val saved: Set<String> = emptySet(),
-    val query: String = "",
-    val category: String? = null,
-    val section: HomeSection = HomeSection.Home,
+    val catalogue: CatalogueState = CatalogueState(),
     val sheet: HomeSheet? = null,
 ) {
     val basket: Map<String, Int> get() = baskets[brand].orEmpty()
@@ -40,7 +38,7 @@ internal class StoreViewModel(application: Application) : AndroidViewModel(appli
 
     fun selectBrand(brand: MarketKitBrand) {
         preferences.edit { putString("brand", brand.name) }
-        state.update { it.copy(brand = brand, category = null, query = "", section = HomeSection.Home, sheet = null) }
+        state.update { it.copy(brand = brand, catalogue = CatalogueState(), sheet = null) }
     }
 
     fun selectAppearance(appearance: Appearance) {
@@ -48,16 +46,28 @@ internal class StoreViewModel(application: Application) : AndroidViewModel(appli
         state.update { it.copy(appearance = appearance, sheet = null) }
     }
 
-    fun selectSection(section: HomeSection) {
-        state.update { it.copy(section = section, query = "", category = null) }
+    fun openCatalogue(category: String? = null, search: Boolean = false) {
+        state.update { it.copy(catalogue = CatalogueState(category = category, searchExpanded = search)) }
     }
 
-    fun selectCategory(category: String) {
-        state.update { it.copy(category = category, section = HomeSection.Explore, query = "") }
+    fun setCatalogueCategory(category: String?) = updateCatalogue { copy(category = category) }
+
+    fun setCatalogueQuery(query: String) = updateCatalogue { copy(query = query) }
+
+    fun setCatalogueSort(sort: CatalogueSort) = updateCatalogue { copy(sort = sort) }
+
+    fun setSavedOnly(savedOnly: Boolean) = updateCatalogue { copy(savedOnly = savedOnly) }
+
+    fun showCatalogueSearch(show: Boolean) = updateCatalogue {
+        copy(searchExpanded = show, query = if (show) query else "")
     }
 
-    fun search(query: String) {
-        state.update { it.copy(query = query, category = null, section = HomeSection.Explore) }
+    fun clearCatalogueFilters() = updateCatalogue {
+        copy(category = null, query = "", savedOnly = false)
+    }
+
+    private fun updateCatalogue(transform: CatalogueState.() -> CatalogueState) {
+        state.update { it.copy(catalogue = it.catalogue.transform()) }
     }
 
     fun show(sheet: HomeSheet?) = state.update { it.copy(sheet = sheet) }

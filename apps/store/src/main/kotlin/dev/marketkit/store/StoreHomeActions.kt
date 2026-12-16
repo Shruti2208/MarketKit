@@ -4,7 +4,7 @@ import dev.marketkit.tokens.MarketKitBrand
 
 /** Events emitted by Home. The activity wires them to the ViewModel. */
 internal class StoreHomeActions(
-    val search: (String) -> Unit,
+    val openSearch: () -> Unit,
     val selectSection: (HomeSection) -> Unit,
     val selectCategory: (String) -> Unit,
     val selectBrand: (MarketKitBrand) -> Unit,

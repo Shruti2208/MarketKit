@@ -37,8 +37,9 @@ class StoreHomeTest {
     }
 
     @Test
-    fun searchFiltersProducts() {
+    fun homeSearchOpensCatalogue() {
         selectBrand("Bloom")
+        compose.onNodeWithText("Search groceries").performClick()
         compose.onNode(hasSetTextAction()).performTextInput("Blueberries")
         compose.onNodeWithContentDescription("Add Blueberries to basket").assertExists()
         compose.onNodeWithText("Organic avocados").assertDoesNotExist()

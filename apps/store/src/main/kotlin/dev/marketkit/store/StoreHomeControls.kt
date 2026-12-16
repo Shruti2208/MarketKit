@@ -1,11 +1,14 @@
 package dev.marketkit.store
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -24,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -72,11 +76,9 @@ internal fun StoreHeader(state: StoreState, store: Storefront, actions: StoreHom
 }
 
 @Composable
-internal fun StoreNavigation(section: HomeSection, actions: StoreHomeActions) {
+internal fun StoreNavigation(section: HomeSection, basketCount: Int, actions: StoreHomeActions) {
     val colors = MarketKitTheme.colors
     val spacing = MarketKitTheme.spacing
-    val font = MarketKitTheme.typography
-    val largeText = LocalDensity.current.fontScale >= 1.6f
     Surface(color = colors.surface) {
         Column {
             HorizontalDivider(color = colors.border)
@@ -84,33 +86,61 @@ internal fun StoreNavigation(section: HomeSection, actions: StoreHomeActions) {
                 Modifier.fillMaxWidth().selectableGroup().padding(horizontal = spacing.xxs),
                 horizontalArrangement = Arrangement.Center,
             ) {
-                HomeSection.entries.forEach { destination ->
-                    val glyph = when (destination) {
-                        HomeSection.Home -> MkGlyph.Home
-                        HomeSection.Explore -> MkGlyph.Search
-                        HomeSection.Saved -> MkGlyph.Heart
-                    }
-                    val tint = if (section == destination) colors.action else colors.muted
-                    Column(
-                        Modifier.weight(1f).selectable(section == destination, role = Role.Tab) {
-                            actions.selectSection(destination)
-                        }.sizeIn(minHeight = MarketKitTheme.sizing.touchTarget).padding(vertical = spacing.xs),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        if (!largeText) MkIcon(glyph, tint = tint)
-                        Text(destination.name, style = font.labelMedium, color = tint)
+                StoreNavItem("Home", MkGlyph.Home, section == HomeSection.Home) {
+                    actions.selectSection(HomeSection.Home)
+                }
+                StoreNavItem("Explore", MkGlyph.Search, section == HomeSection.Explore) {
+                    actions.selectSection(HomeSection.Explore)
+                }
+                if (section == HomeSection.Explore) {
+                    StoreNavItem("Basket", MkGlyph.Bag, count = basketCount) { actions.show(HomeSheet.Basket) }
+                } else {
+                    StoreNavItem("Saved", MkGlyph.Heart, section == HomeSection.Saved) {
+                        actions.selectSection(HomeSection.Saved)
                     }
                 }
-                Column(
-                    Modifier.weight(1f).selectable(selected = false, role = Role.Button) { actions.show(HomeSheet.Preferences) }
-                        .sizeIn(minHeight = MarketKitTheme.sizing.touchTarget).padding(vertical = spacing.xs),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    if (!largeText) MkIcon(MkGlyph.Profile, tint = colors.muted)
-                    Text("Profile", color = colors.muted, style = font.labelMedium)
+                StoreNavItem("Profile", MkGlyph.Profile) { actions.show(HomeSheet.Preferences) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.StoreNavItem(
+    label: String,
+    glyph: MkGlyph,
+    selected: Boolean? = null,
+    count: Int? = null,
+    onClick: () -> Unit,
+) {
+    val colors = MarketKitTheme.colors
+    val spacing = MarketKitTheme.spacing
+    val tint = if (selected == true) colors.action else colors.muted
+    val button = if (selected == null) {
+        Modifier.clickable(role = Role.Button, onClick = onClick)
+    } else {
+        Modifier.selectable(selected, role = Role.Tab, onClick = onClick)
+    }
+    Column(
+        Modifier.weight(1f).then(button)
+            .semantics {
+                if (count != null) {
+                    contentDescription = if (count == 1) "Basket, 1 item" else "Basket, $count items"
+                    liveRegion = LiveRegionMode.Polite
+                }
+            }
+            .sizeIn(minHeight = MarketKitTheme.sizing.touchTarget).padding(vertical = spacing.xs),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (LocalDensity.current.fontScale < 1.6f) {
+            Box {
+                MkIcon(glyph, tint = tint)
+                if (count != null && count > 0) {
+                    MkBadge(count.toString(), Modifier.align(Alignment.TopEnd).offset(x = spacing.sm, y = -spacing.xxs))
                 }
             }
         }
+        Text(label, style = MarketKitTheme.typography.labelMedium, color = tint)
     }
 }
 

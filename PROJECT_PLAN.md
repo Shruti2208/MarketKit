@@ -37,4 +37,10 @@ Build and verify Home with:
 ./gradlew :apps:store:connectedDebugAndroidTest
 ```
 
-The dedicated Catalogue, Product Details and Basket screens are later milestones.
+Step 2 ends at Store Home. Catalogue work begins in Step 3.
+
+## Step 3 handoff
+
+The Product Catalogue is a dedicated Navigation Compose destination. The Home search entry opens the Catalogue search field, and category tiles open prefiltered results. Buyers can sort by price or name, filter to saved products, clear empty results and add products to their brand’s basket.
+
+The Catalogue and Home share the product card, brand theme and local product fixtures. `ProductCatalogue.kt` has six Compose previews for Bloom, Mono and Volt in light and dark mode. Product Details and the full Basket remain separate milestones.
