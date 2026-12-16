@@ -25,3 +25,16 @@ With JDK 17, Android SDK platform 37 and Build Tools 36 installed, run:
 ```
 
 The JVM checks cover distinct brand palettes and contrast for the semantic pairs used in Studio. The connected tests exercise theme selection, validation and loading semantics at 100% and 200% font scale. [Studio screenshots](docs/screenshots/studio) were captured on an API 36 emulator. TalkBack and RTL still require manual verification. Home implementation starts in Step 2.
+
+## Step 2 handoff
+
+Store Home uses the same promotional panel, category tiles, product cards and navigation structure for all three brands. The Store view model keeps search, category selection, saved products and separate basket quantities for each brand. Brand and appearance preferences survive a restart. Saved products and basket quantities are session state in this milestone. The basket action on Home opens a summary dialog.
+
+Build and verify Home with:
+
+```sh
+./gradlew :apps:store:assembleDebug :apps:studio:assembleDebug :apps:store:lintDebug
+./gradlew :apps:store:connectedDebugAndroidTest
+```
+
+The dedicated Catalogue, Product Details and Basket screens are later milestones.

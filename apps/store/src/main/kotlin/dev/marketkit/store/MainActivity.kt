@@ -4,35 +4,46 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.marketkit.foundation.MarketKitTheme
 
-/** Launchable app target for verifying the Store integration before its Home milestone. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MarketKitTheme {
-                Surface(color = MarketKitTheme.colors.background, contentColor = MarketKitTheme.colors.text) {
-                    Box(
-                        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
-                            .padding(MarketKitTheme.spacing.lg),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("MarketKit Store", style = MarketKitTheme.typography.displaySmall)
-                    }
+            val model: StoreViewModel = viewModel()
+            val state by model.ui.collectAsStateWithLifecycle()
+            val dark = when (state.appearance) {
+                Appearance.System -> isSystemInDarkTheme()
+                Appearance.Light -> false
+                Appearance.Dark -> true
+            }
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
                 }
             }
+            val actions = remember(model) {
+                StoreHomeActions(
+                    search = model::search,
+                    selectSection = model::selectSection,
+                    selectCategory = model::selectCategory,
+                    selectBrand = model::selectBrand,
+                    selectAppearance = model::selectAppearance,
+                    show = model::show,
+                    toggleSaved = model::toggleSaved,
+                    add = model::add,
+                )
+            }
+            MarketKitTheme(state.brand, dark) { StoreHome(state, actions) }
         }
     }
 }
