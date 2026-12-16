@@ -1,0 +1,27 @@
+# MarketKit initial delivery plan
+
+1. Establish a reproducible Gradle build with two installable apps, three design-system modules, a version catalogue and an SDK 26 minimum. Verify both APKs assemble.
+2. Define primitive, semantic and component token contracts. Verify the six brand/mode palettes and foreground contrast pairs with JVM tests.
+3. Prove reuse in Studio with an interactive four-component sampler, then build Store Home, Catalogue, Product Details and Basket from the same components and shared commerce patterns.
+4. Verify brand switching and separate baskets, search, category and sort, quantity updates, totals and accessibility semantics. Run JVM, lint and emulator tests where available, then capture emulator evidence.
+5. Package the source and document architecture, asset origins, verification and known gaps.
+
+The latest UI direction extends the original Phase 1 Store home slice to the first four commerce screens. The three-brand reference governs styling and the shopping journey governs layout. Checkout, order confirmation, the full Studio laboratories, token generation, visual baseline infrastructure, publishing, custom lint and MCP remain later phases.
+
+## Architecture and assumptions
+
+Tokens are plain Kotlin values. Foundation translates them into Compose and Material slots. Components depend on Foundation and expose generic APIs. Store keeps the small product catalogue, navigation, persistence and commerce patterns in its own module, and Studio consumes Components directly. Separate feature or pattern modules become appropriate when their boundaries have another consumer or independent lifecycle. Brand and theme selections use local device preferences. Money is GBP in integer pence.
+
+## Step 1 handoff
+
+The Studio app shows the same button, field, card and badge in Bloom, Mono and Volt. Its appearance follows the Android setting until the user picks Light or Dark in Studio. Applying a label updates the badge, and applying an empty label exposes the field error. The loading sample suppresses repeated clicks and announces its state. Store has a launchable shell for the next milestone.
+
+With JDK 17, Android SDK platform 37 and Build Tools 36 installed, run:
+
+```sh
+./gradlew :apps:store:assembleDebug :apps:studio:assembleDebug \
+  :design-system:tokens:test :apps:store:lintDebug :apps:studio:lintDebug
+./gradlew :apps:studio:connectedDebugAndroidTest
+```
+
+The JVM checks cover distinct brand palettes and contrast for the semantic pairs used in Studio. The connected tests exercise theme selection, validation and loading semantics at 100% and 200% font scale. [Studio screenshots](docs/screenshots/studio) were captured on an API 36 emulator. TalkBack and RTL still require manual verification. Home implementation starts in Step 2.
