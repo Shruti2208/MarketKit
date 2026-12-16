@@ -1,4 +1,4 @@
-package dev.marketkit.store
+package dev.marketkit.store.catalogue
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -17,9 +16,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,24 +29,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewParameter
-import dev.marketkit.components.MkButton
-import dev.marketkit.components.MkButtonSize
-import dev.marketkit.components.MkButtonVariant
-import dev.marketkit.components.MkCard
-import dev.marketkit.components.MkCardTone
-import dev.marketkit.components.MkFilterChip
 import dev.marketkit.components.MkGlyph
 import dev.marketkit.components.MkIcon
 import dev.marketkit.components.MkIconButton
 import dev.marketkit.components.MkTextField
 import dev.marketkit.foundation.MarketKitTheme
+import dev.marketkit.store.data.Product
+import dev.marketkit.store.data.storefronts
+import dev.marketkit.store.product.StoreProductCard
 import dev.marketkit.tokens.MarketKitBrand
 
 internal class CatalogueActions(
@@ -143,120 +132,3 @@ internal fun ProductCatalogue(
     }
     if (filtersOpen) CatalogueFilterDialog(state.savedOnly, actions.showSavedOnly) { filtersOpen = false }
 }
-
-@Composable
-private fun CatalogueCategories(store: Storefront, selected: String?, select: (String?) -> Unit) {
-    val spacing = MarketKitTheme.spacing
-    val categories = listOf(null) + store.categories.map(Product::category)
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = spacing.md),
-        horizontalArrangement = Arrangement.spacedBy(spacing.xs),
-    ) {
-        items(categories, key = { it ?: "all-categories" }) { category ->
-            MkFilterChip(
-                label = category ?: "All",
-                selected = selected == category,
-                onClick = { select(category) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun CatalogueResultHeader(count: Int, state: CatalogueState, select: (CatalogueSort) -> Unit) {
-    val colors = MarketKitTheme.colors
-    var sortOpen by rememberSaveable { mutableStateOf(false) }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {
-            Text(if (count == 1) "1 product" else "$count products", style = MarketKitTheme.typography.bodyMedium)
-            if (state.savedOnly) Text("Saved only", style = MarketKitTheme.typography.bodySmall, color = colors.muted)
-        }
-        Box(Modifier.weight(1.4f), contentAlignment = Alignment.CenterEnd) {
-            MkButton(
-                "Sort: ${state.sort.label}",
-                { sortOpen = true },
-                variant = MkButtonVariant.Tertiary,
-                size = MkButtonSize.Small,
-                trailingIcon = { MkIcon(MkGlyph.Chevron) },
-            )
-            DropdownMenu(
-                expanded = sortOpen,
-                onDismissRequest = { sortOpen = false },
-                containerColor = colors.surface,
-                shape = MarketKitTheme.shapes.control,
-            ) {
-                CatalogueSort.entries.forEach { sort ->
-                    DropdownMenuItem(
-                        text = { Text(sort.label) },
-                        onClick = {
-                            sortOpen = false
-                            select(sort)
-                        },
-                        trailingIcon = if (sort == state.sort) {
-                            { MkIcon(MkGlyph.Check, description = "Selected") }
-                        } else null,
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun EmptyCatalogue(reset: () -> Unit) {
-    val spacing = MarketKitTheme.spacing
-    MkCard(Modifier.fillMaxWidth(), tone = MkCardTone.Subtle) {
-        Column(Modifier.padding(spacing.md), verticalArrangement = Arrangement.spacedBy(spacing.xs)) {
-            Text("No products found", style = MarketKitTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-            Text("Try another search or clear your filters.", color = MarketKitTheme.colors.muted)
-            MkButton("Clear filters", reset, size = MkButtonSize.Small, variant = MkButtonVariant.Secondary)
-        }
-    }
-}
-
-@Composable
-private fun CatalogueFilterDialog(savedOnly: Boolean, select: (Boolean) -> Unit, dismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = dismiss,
-        title = { Text("Filter products") },
-        shape = MarketKitTheme.shapes.panel,
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(MarketKitTheme.spacing.xs)) {
-                listOf(false to "All products", true to "Saved only").forEach { (value, label) ->
-                    MkButton(
-                        label,
-                        {
-                            select(value)
-                            dismiss()
-                        },
-                        size = MkButtonSize.Small,
-                        variant = if (value == savedOnly) MkButtonVariant.Primary else MkButtonVariant.Secondary,
-                    )
-                }
-            }
-        },
-        confirmButton = { MkButton("Done", dismiss, size = MkButtonSize.Small, variant = MkButtonVariant.Tertiary) },
-    )
-}
-
-@Preview(name = "Product Catalogue", widthDp = 393, heightDp = 873, showBackground = true)
-@Composable
-private fun CataloguePreview(@PreviewParameter(StorePreviewThemes::class) state: StoreState) {
-    MarketKitTheme(state.brand, darkTheme = state.appearance == Appearance.Dark) {
-        StoreFrame(state, HomeSection.Explore, PreviewHomeActions) {
-            ProductCatalogue(state.brand, state.catalogue, state.saved, PreviewCatalogueActions)
-        }
-    }
-}
-
-private val PreviewCatalogueActions = CatalogueActions(
-    back = {},
-    search = {},
-    showSearch = {},
-    selectCategory = {},
-    selectSort = {},
-    showSavedOnly = {},
-    resetFilters = {},
-    toggleSaved = {},
-    add = {},
-)

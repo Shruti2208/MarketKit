@@ -1,15 +1,15 @@
-package dev.marketkit.store
+package dev.marketkit.store.state
 
 import dev.marketkit.tokens.MarketKitBrand
 
-/** Events emitted by Home. The activity wires them to the ViewModel. */
-internal class StoreHomeActions(
+/** Actions shared by the storefront and its navigation. */
+internal class StoreActions(
     val openSearch: () -> Unit,
-    val selectSection: (HomeSection) -> Unit,
+    val selectSection: (StoreDestination) -> Unit,
     val selectCategory: (String) -> Unit,
     val selectBrand: (MarketKitBrand) -> Unit,
     val selectAppearance: (Appearance) -> Unit,
-    val show: (HomeSheet?) -> Unit,
+    val show: (StoreSheet?) -> Unit,
     val toggleSaved: (String) -> Unit,
     val add: (String) -> Unit,
 )

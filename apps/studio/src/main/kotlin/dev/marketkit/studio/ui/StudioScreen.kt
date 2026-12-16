@@ -1,4 +1,4 @@
-package dev.marketkit.studio
+package dev.marketkit.studio.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -33,14 +33,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import dev.marketkit.components.MkBadge
 import dev.marketkit.components.MkBadgeTone
 import dev.marketkit.foundation.MarketKitTheme
+import dev.marketkit.studio.BuildConfig
+import dev.marketkit.studio.PreviewMode
 import dev.marketkit.tokens.MarketKitBrand
-
-internal enum class PreviewMode { Light, Dark }
 
 @Composable
 internal fun StudioScreen(
@@ -128,21 +126,4 @@ private fun <T> PreviewChoices(label: String, options: List<T>, current: T, name
             }
         }
     }
-}
-
-@Preview(name = "Studio", widthDp = 393, heightDp = 873, showBackground = true)
-@Composable
-private fun StudioPreview(@PreviewParameter(StudioPreviewThemes::class) theme: StudioPreviewTheme) {
-    StudioScreen(initialBrand = theme.brand, initialMode = theme.mode)
-}
-
-internal data class StudioPreviewTheme(val brand: MarketKitBrand, val mode: PreviewMode)
-
-internal class StudioPreviewThemes : PreviewParameterProvider<StudioPreviewTheme> {
-    override val values = MarketKitBrand.entries.asSequence().flatMap { brand ->
-        PreviewMode.entries.asSequence().map { mode -> StudioPreviewTheme(brand, mode) }
-    }
-
-    override fun getDisplayName(index: Int): String =
-        values.elementAt(index).let { "${it.brand.name} · ${it.mode.name}" }
 }

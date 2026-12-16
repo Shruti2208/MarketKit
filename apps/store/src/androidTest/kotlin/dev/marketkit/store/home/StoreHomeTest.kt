@@ -1,4 +1,4 @@
-package dev.marketkit.store
+package dev.marketkit.store.home
 
 import android.graphics.Bitmap
 import androidx.compose.ui.test.hasClickAction
@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.marketkit.store.MainActivity
 import java.io.File
 import java.util.Locale
 import org.junit.Rule

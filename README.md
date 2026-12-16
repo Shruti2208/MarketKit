@@ -20,8 +20,19 @@ Open the repository in Android Studio with JDK 17 and Android SDK platform 37 in
 
 ### Android Studio previews
 
-Open `StoreHome.kt` or `ProductCatalogue.kt` in the Store module, or `StudioScreen.kt` in the Studio module and select **Split** or **Design**. Each file has six Compose previews covering Bloom, Mono and Volt in light and dark mode. Store previews use local sample products. Run the app to exercise the Store interactions.
+Select the **debug** build variant, open [StoreScreenPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/StoreScreenPreviews.kt) or [StudioScreenPreviews.kt](apps/studio/src/debug/kotlin/dev/marketkit/studio/preview/StudioScreenPreviews.kt), and choose **Split** or **Design**. Each screen has six Compose previews covering Bloom, Mono and Volt in light and dark mode. Run the Store app to try search, filters and basket interactions.
 
-The shared layer flows from `design-system/tokens` to `design-system/foundation` to `design-system/components`. Both app modules consume the component library.
+### Source layout
+
+| Location | What belongs there |
+| --- | --- |
+| [Store `home/`](apps/store/src/main/kotlin/dev/marketkit/store/home) | Home, its header, promotion and featured products |
+| [Store `catalogue/`](apps/store/src/main/kotlin/dev/marketkit/store/catalogue) | Catalogue screen, filters, sorting and query state |
+| [Store `product/`](apps/store/src/main/kotlin/dev/marketkit/store/product) | Product UI shared by Home and Catalogue |
+| [Store `navigation/`](apps/store/src/main/kotlin/dev/marketkit/store/navigation) | Routes, bottom navigation and app-level dialogs |
+| [Store `state/`](apps/store/src/main/kotlin/dev/marketkit/store/state) and [`data/`](apps/store/src/main/kotlin/dev/marketkit/store/data) | App state, actions and local product data |
+| [Studio `ui/`](apps/studio/src/main/kotlin/dev/marketkit/studio/ui) | Studio screen and interactive component sampler |
+
+Tests follow their feature packages in `src/test` and `src/androidTest`. Screen previews live in `src/debug`. Both apps share the existing Gradle modules in `design-system/tokens`, `design-system/foundation` and `design-system/components`.
 
 See the [project plan](PROJECT_PLAN.md) for the current scope and verification commands. Original code is licensed under [Apache 2.0](LICENSE). See [asset provenance](docs/asset-provenance.md) for artwork and screenshot details.

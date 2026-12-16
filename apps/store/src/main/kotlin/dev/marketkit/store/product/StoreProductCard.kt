@@ -1,11 +1,10 @@
-package dev.marketkit.store
+package dev.marketkit.store.product
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,10 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.CollectionInfo
-import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -30,34 +26,11 @@ import dev.marketkit.components.MkGlyph
 import dev.marketkit.components.MkIcon
 import dev.marketkit.components.MkIconButton
 import dev.marketkit.foundation.MarketKitTheme
+import dev.marketkit.store.data.Product
+import dev.marketkit.store.data.price
 
 private val CatalogueArtHeight = 134.dp
 private val FeaturedArtHeight = 102.dp
-
-@Composable
-internal fun ProductGrid(products: List<Product>, state: StoreState, actions: StoreHomeActions) {
-    val spacing = MarketKitTheme.spacing
-    val columns = if (LocalDensity.current.fontScale >= 1.6f) 1 else 2
-    Column(
-        modifier = Modifier.semantics { collectionInfo = CollectionInfo((products.size + columns - 1) / columns, columns) },
-        verticalArrangement = Arrangement.spacedBy(spacing.sm),
-    ) {
-        products.chunked(columns).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
-                row.forEach { product ->
-                    StoreProductCard(
-                        product,
-                        product.id in state.saved,
-                        onSave = { actions.toggleSaved(product.id) },
-                        add = { actions.add(product.id) },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                if (row.size < columns) Spacer(Modifier.weight(1f))
-            }
-        }
-    }
-}
 
 @Composable
 internal fun StoreProductCard(

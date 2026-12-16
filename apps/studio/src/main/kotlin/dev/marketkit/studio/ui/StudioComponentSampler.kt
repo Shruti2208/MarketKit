@@ -1,4 +1,4 @@
-package dev.marketkit.studio
+package dev.marketkit.studio.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,6 +32,7 @@ import dev.marketkit.components.MkGlyph
 import dev.marketkit.components.MkIcon
 import dev.marketkit.components.MkTextField
 import dev.marketkit.foundation.MarketKitTheme
+import dev.marketkit.studio.PreviewMode
 import dev.marketkit.tokens.MarketKitBrand
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

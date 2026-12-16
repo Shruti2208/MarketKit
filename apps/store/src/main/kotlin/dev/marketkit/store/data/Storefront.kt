@@ -1,5 +1,6 @@
-package dev.marketkit.store
+package dev.marketkit.store.data
 
+import dev.marketkit.store.R
 import dev.marketkit.tokens.MarketKitBrand
 import java.math.BigDecimal
 import java.text.NumberFormat

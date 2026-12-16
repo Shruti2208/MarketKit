@@ -1,4 +1,4 @@
-package dev.marketkit.store
+package dev.marketkit.store.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -23,6 +24,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
@@ -35,6 +38,12 @@ import dev.marketkit.components.MkCardTone
 import dev.marketkit.components.MkGlyph
 import dev.marketkit.components.MkIcon
 import dev.marketkit.foundation.MarketKitTheme
+import dev.marketkit.store.data.Product
+import dev.marketkit.store.data.Storefront
+import dev.marketkit.store.product.StoreProductCard
+import dev.marketkit.store.state.StoreActions
+import dev.marketkit.store.state.StoreDestination
+import dev.marketkit.store.state.StoreState
 
 private object HomeSize {
     val categoryWidth = 82.dp
@@ -86,12 +95,12 @@ private fun PromotionCopy(store: Storefront, modifier: Modifier, onExplore: () -
 }
 
 @Composable
-internal fun Categories(store: Storefront, actions: StoreHomeActions) {
+internal fun Categories(store: Storefront, actions: StoreActions) {
     val spacing = MarketKitTheme.spacing
     Column(verticalArrangement = Arrangement.spacedBy(spacing.xxs)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             StoreHomeHeading("Shop by category", Modifier.weight(1f))
-            MkButton("See all", { actions.selectSection(HomeSection.Explore) }, variant = MkButtonVariant.Tertiary, size = MkButtonSize.Small)
+            MkButton("See all", { actions.selectSection(StoreDestination.Explore) }, variant = MkButtonVariant.Tertiary, size = MkButtonSize.Small)
         }
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(spacing.xs),
@@ -116,6 +125,31 @@ internal fun Categories(store: Storefront, actions: StoreHomeActions) {
                         Text(product.category, Modifier.padding(bottom = spacing.xxs), style = MarketKitTheme.typography.labelMedium)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ProductGrid(products: List<Product>, state: StoreState, actions: StoreActions) {
+    val spacing = MarketKitTheme.spacing
+    val columns = if (LocalDensity.current.fontScale >= 1.6f) 1 else 2
+    Column(
+        modifier = Modifier.semantics { collectionInfo = CollectionInfo((products.size + columns - 1) / columns, columns) },
+        verticalArrangement = Arrangement.spacedBy(spacing.sm),
+    ) {
+        products.chunked(columns).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
+                row.forEach { product ->
+                    StoreProductCard(
+                        product,
+                        product.id in state.saved,
+                        onSave = { actions.toggleSaved(product.id) },
+                        add = { actions.add(product.id) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                if (row.size < columns) Spacer(Modifier.weight(1f))
             }
         }
     }

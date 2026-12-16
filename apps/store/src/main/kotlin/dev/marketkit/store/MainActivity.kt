@@ -11,6 +11,9 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.marketkit.foundation.MarketKitTheme
+import dev.marketkit.store.navigation.StoreApp
+import dev.marketkit.store.state.Appearance
+import dev.marketkit.store.state.StoreViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

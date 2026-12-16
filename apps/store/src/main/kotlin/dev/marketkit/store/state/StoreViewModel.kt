@@ -1,28 +1,14 @@
-package dev.marketkit.store
+package dev.marketkit.store.state
 
 import android.app.Application
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
+import dev.marketkit.store.catalogue.CatalogueSort
+import dev.marketkit.store.catalogue.CatalogueState
 import dev.marketkit.tokens.MarketKitBrand
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-
-internal enum class Appearance { System, Light, Dark }
-internal enum class HomeSection { Home, Explore, Saved }
-internal enum class HomeSheet { Brands, Basket, Preferences }
-
-internal data class StoreState(
-    val brand: MarketKitBrand,
-    val appearance: Appearance,
-    val baskets: Map<MarketKitBrand, Map<String, Int>> = emptyMap(),
-    val saved: Set<String> = emptySet(),
-    val catalogue: CatalogueState = CatalogueState(),
-    val sheet: HomeSheet? = null,
-) {
-    val basket: Map<String, Int> get() = baskets[brand].orEmpty()
-    val basketCount: Int get() = basket.values.sum()
-}
 
 internal class StoreViewModel(application: Application) : AndroidViewModel(application) {
     private val preferences = application.getSharedPreferences("marketkit-store", Application.MODE_PRIVATE)
@@ -70,7 +56,7 @@ internal class StoreViewModel(application: Application) : AndroidViewModel(appli
         state.update { it.copy(catalogue = it.catalogue.transform()) }
     }
 
-    fun show(sheet: HomeSheet?) = state.update { it.copy(sheet = sheet) }
+    fun show(sheet: StoreSheet?) = state.update { it.copy(sheet = sheet) }
 
     fun toggleSaved(id: String) {
         state.update { it.copy(saved = if (id in it.saved) it.saved - id else it.saved + id) }

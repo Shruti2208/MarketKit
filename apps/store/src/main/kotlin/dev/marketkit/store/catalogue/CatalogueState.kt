@@ -1,4 +1,7 @@
-package dev.marketkit.store
+package dev.marketkit.store.catalogue
+
+import dev.marketkit.store.data.Product
+import dev.marketkit.store.data.Storefront
 
 internal enum class CatalogueSort(val label: String) {
     Popular("Popular"),

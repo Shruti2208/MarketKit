@@ -1,5 +1,7 @@
-package dev.marketkit.store
+package dev.marketkit.store.catalogue
 
+import dev.marketkit.store.data.Product
+import dev.marketkit.store.data.storefronts
 import dev.marketkit.tokens.MarketKitBrand
 import org.junit.Assert.assertEquals
 import org.junit.Test
