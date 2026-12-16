@@ -14,8 +14,10 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.marketkit.store.MainActivity
+import dev.marketkit.store.testing.clearSessionBaskets
 import java.io.File
 import java.util.Locale
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,6 +26,9 @@ import org.junit.runner.RunWith
 class ProductCatalogueTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
+
+    @Before
+    fun resetBasket() = clearSessionBaskets()
 
     @Test
     fun categorySortSavedFilterAndBasketWorkOnTheCatalogue() {

@@ -55,4 +55,12 @@ Product cards on Home and Catalogue open a dedicated Product Details route. The 
 
 The Basket route replaces the preview dialog. It opens from Home, Catalogue or Product Details and returns to the invoking screen. Quantities stay within fixture stock, and the item menu removes a line. The summary uses integer pence and estimates standard delivery at £3.50, with free delivery from £25.00. A brand’s basket lives for the current app session.
 
-`BasketPreviews.kt` defines six previews with sample baskets. The Checkout button is disabled for this milestone.
+`BasketPreviews.kt` defines six previews with sample baskets. Checkout opens the next milestone from a nonempty basket.
+
+## Step 6 handoff
+
+Checkout reads the current storefront’s basket through the same in-memory repository that Store uses. Its own Navigation Compose ViewModel holds contact and address fields, validation, delivery choice and the demo result. Standard delivery uses the Basket estimate, and Express costs £6.50. Prices stay in integer pence.
+
+Submission uses sample contact and delivery details and requests no payment information. It clears only the reviewed basket for the active brand and displays a local demo reference in Checkout. The checkout form is held in memory for the route and cleared when the order is placed.
+
+`CheckoutPreviews.kt` defines six previews for Bloom, Mono and Volt in light and dark mode.

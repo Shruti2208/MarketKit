@@ -34,6 +34,7 @@ internal fun BasketScreen(
     quote: BasketQuote,
     back: () -> Unit,
     setQuantity: (String, Int) -> Unit,
+    openCheckout: () -> Unit,
 ) {
     val colors = MarketKitTheme.colors
     val spacing = MarketKitTheme.spacing
@@ -77,17 +78,10 @@ internal fun BasketScreen(
                         ) {
                             MkButton(
                                 "Checkout",
-                                onClick = {},
+                                onClick = openCheckout,
                                 modifier = Modifier.fillMaxWidth(),
-                                enabled = false,
                                 size = MkButtonSize.Large,
                                 leadingIcon = { MkIcon(MkGlyph.Lock) },
-                            )
-                            Text(
-                                "Checkout is coming soon.",
-                                color = colors.muted,
-                                style = MarketKitTheme.typography.bodySmall,
-                                textAlign = TextAlign.Center,
                             )
                         }
                     }

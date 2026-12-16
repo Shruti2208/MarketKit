@@ -42,7 +42,12 @@ internal fun DeliveryBanner(quote: BasketQuote) {
 }
 
 @Composable
-internal fun BasketSummary(quote: BasketQuote) {
+internal fun BasketSummary(
+    quote: BasketQuote,
+    deliveryFee: Int = quote.delivery,
+    deliveryLabel: String = "Estimated delivery",
+    showItems: Boolean = false,
+) {
     val spacing = MarketKitTheme.spacing
     MkCard(tone = MkCardTone.Subtle, modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
         Column(
@@ -54,10 +59,16 @@ internal fun BasketSummary(quote: BasketQuote) {
                 style = MarketKitTheme.typography.titleLarge,
                 modifier = Modifier.semantics { heading() },
             )
+            if (showItems) {
+                quote.lines.forEach { line ->
+                    SummaryAmount("${line.quantity} × ${line.product.name}", price(line.total))
+                }
+                HorizontalDivider(color = MarketKitTheme.colors.border)
+            }
             SummaryAmount("Subtotal", price(quote.subtotal))
-            SummaryAmount("Estimated delivery", if (quote.delivery == 0) "Free" else price(quote.delivery))
+            SummaryAmount(deliveryLabel, if (deliveryFee == 0) "Free" else price(deliveryFee))
             HorizontalDivider(color = MarketKitTheme.colors.border)
-            SummaryAmount("Total", price(quote.total), prominent = true)
+            SummaryAmount("Total", price(quote.subtotal + deliveryFee), prominent = true)
         }
     }
 }

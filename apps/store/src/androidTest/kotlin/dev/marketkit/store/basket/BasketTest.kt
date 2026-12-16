@@ -1,6 +1,7 @@
 package dev.marketkit.store.basket
 
 import android.graphics.Bitmap
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -15,8 +16,10 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.marketkit.store.MainActivity
+import dev.marketkit.store.testing.clearSessionBaskets
 import java.io.File
 import java.util.Locale
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,6 +28,9 @@ import org.junit.runner.RunWith
 class BasketTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
+
+    @Before
+    fun resetBasket() = clearSessionBaskets()
 
     @Test
     fun emptyBasketCanReturnToShoppingAndRemoveTheLastItem() {
@@ -58,7 +64,7 @@ class BasketTest {
         summary("Subtotal", "£28.00")
         summary("Estimated delivery", "Free")
         summary("Total", "£28.00")
-        compose.onNodeWithText("Checkout").assertIsNotEnabled()
+        compose.onNodeWithText("Checkout").assertIsEnabled()
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Organic avocados"))
         compose.onNodeWithContentDescription("Decrease quantity for Organic avocados").performClick()
         compose.onNodeWithContentDescription("Quantity for Organic avocados: 7").assertExists()

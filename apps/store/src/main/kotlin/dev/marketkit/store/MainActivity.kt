@@ -19,8 +19,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val baskets = (application as StoreApplication).basketRepository
         setContent {
-            val model: StoreViewModel = viewModel()
+            val model: StoreViewModel = viewModel { StoreViewModel(application, baskets) }
             val state by model.ui.collectAsStateWithLifecycle()
             val dark = when (state.appearance) {
                 Appearance.System -> isSystemInDarkTheme()
@@ -33,7 +34,7 @@ class MainActivity : ComponentActivity() {
                     isAppearanceLightNavigationBars = !dark
                 }
             }
-            MarketKitTheme(state.brand, dark) { StoreApp(state, model) }
+            MarketKitTheme(state.brand, dark) { StoreApp(state, model, baskets) }
         }
     }
 }

@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
@@ -14,10 +16,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import dev.marketkit.store.basket.BasketRepository
 import dev.marketkit.store.basket.BasketScreen
 import dev.marketkit.store.basket.quoteBasket
 import dev.marketkit.store.catalogue.CatalogueActions
 import dev.marketkit.store.catalogue.ProductCatalogue
+import dev.marketkit.store.checkout.CheckoutScreen
+import dev.marketkit.store.checkout.CheckoutViewModel
 import dev.marketkit.store.data.price
 import dev.marketkit.store.data.storefronts
 import dev.marketkit.store.details.ProductDetails
@@ -32,9 +37,10 @@ import dev.marketkit.store.state.StoreViewModel
 private const val ProductId = "productId"
 private const val DetailsRoute = "product/{$ProductId}"
 private const val BasketRoute = "basket"
+private const val CheckoutRoute = "checkout"
 
 @Composable
-internal fun StoreApp(state: StoreState, model: StoreViewModel) {
+internal fun StoreApp(state: StoreState, model: StoreViewModel, baskets: BasketRepository) {
     val context = LocalContext.current
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
@@ -93,7 +99,8 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel) {
         )
     }
     val currentState by rememberUpdatedState(state)
-    StoreFrame(state, currentSection, actions, showNavigation = route != DetailsRoute && route != BasketRoute) {
+    val showNavigation = route != DetailsRoute && route != BasketRoute && route != CheckoutRoute
+    StoreFrame(state, currentSection, actions, showNavigation = showNavigation) {
         NavHost(nav, startDestination = StoreDestination.Home.name) {
             composable(StoreDestination.Home.name) { StoreHome(currentState, actions) }
             composable(StoreDestination.Saved.name) { StoreHome(currentState, actions, savedOnly = true) }
@@ -106,6 +113,21 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel) {
                     quote = quoteBasket(products, currentState.basket),
                     back = { nav.popBackStack() },
                     setQuantity = model::setBasketQuantity,
+                    openCheckout = { nav.navigate(CheckoutRoute) { launchSingleTop = true } },
+                )
+            }
+            composable(CheckoutRoute) { checkoutEntry ->
+                val checkout: CheckoutViewModel = viewModel(viewModelStoreOwner = checkoutEntry) {
+                    CheckoutViewModel(currentState.brand, baskets)
+                }
+                val checkoutState by checkout.ui.collectAsStateWithLifecycle()
+                CheckoutScreen(
+                    state = checkoutState,
+                    back = { nav.popBackStack() },
+                    edit = checkout::edit,
+                    selectDelivery = checkout::selectDelivery,
+                    placeDemoOrder = { checkout.placeDemoOrder(checkoutState) },
+                    continueShopping = { actions.selectSection(StoreDestination.Home) },
                 )
             }
             composable(DetailsRoute, arguments = listOf(navArgument(ProductId) { type = NavType.StringType })) { destination ->

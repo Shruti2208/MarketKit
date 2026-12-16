@@ -25,7 +25,7 @@ private fun BasketPreview(@PreviewParameter(StorePreviewThemes::class) state: St
     val quantities = sampleProducts.associate { it.id to 1 }
     MarketKitTheme(state.brand, darkTheme = state.appearance == Appearance.Dark) {
         StoreFrame(state, StoreDestination.Home, PreviewStoreActions, showNavigation = false) {
-            BasketScreen(quoteBasket(products, quantities), back = {}, setQuantity = { _, _ -> })
+            BasketScreen(quoteBasket(products, quantities), back = {}, setQuantity = { _, _ -> }, openCheckout = {})
         }
     }
 }
