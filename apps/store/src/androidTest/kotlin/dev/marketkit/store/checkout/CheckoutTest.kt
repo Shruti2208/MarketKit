@@ -12,13 +12,13 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.marketkit.store.MainActivity
 import dev.marketkit.store.testing.clearSessionBaskets
+import dev.marketkit.store.testing.enterCheckoutField
+import dev.marketkit.store.testing.fillSampleCheckout
 import java.io.File
 import java.util.Locale
 import org.junit.Before
@@ -46,19 +46,16 @@ class CheckoutTest {
         compose.onNodeWithText("Check your details").assertExists()
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Error, "Enter your full name.")).assertExists()
 
-        enter("Full name", "Alex Taylor")
-        enter("Email address", "alex@example.test")
-        enter("Street address", "10 Sample Street")
-        enter("Town or city", "London")
-        enter("Postcode", "SW1A 1AA")
-        compose.onNode(hasText("Postcode") and hasSetTextAction()).performImeAction()
+        compose.fillSampleCheckout()
         compose.onNodeWithText("Express · £6.50").performScrollTo().performClick().assertIsSelected()
         compose.onNode(hasText("Order total") and hasText("£10.00")).assertExists()
         compose.onNodeWithText("1 × Organic avocados").assertExists()
         compose.onNodeWithText("Place demo order").performClick()
         compose.onNodeWithText("Demo order placed").assertExists()
         compose.onNodeWithText("Order reference MK-", substring = true).assertExists()
-        compose.onNodeWithText("Express delivery · £10.00").assertExists()
+        compose.onNodeWithText("1 × Organic avocados").assertExists()
+        compose.onNode(hasText("Express delivery") and hasText("£6.50")).assertExists()
+        compose.onNode(hasText("Total") and hasText("£10.00")).assertExists()
         compose.onNodeWithText("Place demo order").assertDoesNotExist()
         compose.onNodeWithText("Continue shopping").performClick()
         compose.onNodeWithContentDescription("Basket, 0 items").assertExists()
@@ -71,7 +68,7 @@ class CheckoutTest {
         chooseBrand("Volt")
         addFromHome("Wireless headphones")
         openCheckout(1)
-        enter("Full name", "Alex Taylor")
+        compose.enterCheckoutField("Full name", "Alex Taylor")
         compose.onNodeWithContentDescription("Back from checkout").performClick()
         compose.onNodeWithText("Your basket").assertExists()
         compose.onNodeWithContentDescription("Quantity for Wireless headphones: 1").assertExists()
@@ -100,10 +97,6 @@ class CheckoutTest {
             returnFrom("Back from basket")
             chooseAppearance("System")
         }
-    }
-
-    private fun enter(label: String, value: String) {
-        compose.onNode(hasText(label) and hasSetTextAction()).performScrollTo().performTextInput(value)
     }
 
     private fun chooseBrand(brand: String) {

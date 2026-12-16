@@ -1,4 +1,4 @@
-package dev.marketkit.store.basket
+package dev.marketkit.store.order
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,34 +17,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import dev.marketkit.components.MkCard
 import dev.marketkit.components.MkCardTone
-import dev.marketkit.components.MkGlyph
-import dev.marketkit.components.MkIcon
 import dev.marketkit.foundation.MarketKitTheme
 import dev.marketkit.store.data.price
 
 @Composable
-internal fun DeliveryBanner(quote: BasketQuote) {
-    val spacing = MarketKitTheme.spacing
-    MkCard(tone = MkCardTone.Accent, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.padding(spacing.md),
-            horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            MkIcon(MkGlyph.Delivery)
-            Text(
-                if (quote.untilFreeDelivery == 0) "Your basket qualifies for free delivery"
-                else "Spend ${price(quote.untilFreeDelivery)} more for free delivery",
-                style = MarketKitTheme.typography.labelLarge,
-            )
-        }
-    }
-}
-
-@Composable
-internal fun BasketSummary(
-    quote: BasketQuote,
-    deliveryFee: Int = quote.delivery,
+internal fun OrderSummaryCard(
+    summary: OrderSummary,
     deliveryLabel: String = "Estimated delivery",
     showItems: Boolean = false,
 ) {
@@ -60,15 +38,15 @@ internal fun BasketSummary(
                 modifier = Modifier.semantics { heading() },
             )
             if (showItems) {
-                quote.lines.forEach { line ->
-                    SummaryAmount("${line.quantity} × ${line.product.name}", price(line.total))
+                summary.lines.forEach { line ->
+                    SummaryAmount("${line.quantity} × ${line.name}", price(line.total))
                 }
                 HorizontalDivider(color = MarketKitTheme.colors.border)
             }
-            SummaryAmount("Subtotal", price(quote.subtotal))
-            SummaryAmount(deliveryLabel, if (deliveryFee == 0) "Free" else price(deliveryFee))
+            SummaryAmount("Subtotal", price(summary.subtotal))
+            SummaryAmount(deliveryLabel, if (summary.deliveryFee == 0) "Free" else price(summary.deliveryFee))
             HorizontalDivider(color = MarketKitTheme.colors.border)
-            SummaryAmount("Total", price(quote.subtotal + deliveryFee), prominent = true)
+            SummaryAmount("Total", price(summary.total), prominent = true)
         }
     }
 }

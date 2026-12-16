@@ -1,6 +1,8 @@
 package dev.marketkit.store.basket
 
 import dev.marketkit.store.data.Product
+import dev.marketkit.store.order.OrderLine
+import dev.marketkit.store.order.OrderSummary
 
 internal const val FreeDeliveryThreshold = 2_500
 internal const val StandardDelivery = 350
@@ -21,3 +23,9 @@ internal fun quoteBasket(products: List<Product>, quantities: Map<String, Int>):
         val quantity = quantities[product.id] ?: 0
         if (quantity > 0) BasketLine(product, quantity) else null
     })
+
+internal fun BasketQuote.orderSummary(deliveryFee: Int = delivery): OrderSummary =
+    OrderSummary(
+        lines = lines.map { OrderLine(it.product.name, it.quantity, it.product.pence) },
+        deliveryFee = deliveryFee,
+    )

@@ -4,8 +4,10 @@ import androidx.annotation.MainThread
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.marketkit.store.basket.BasketRepository
+import dev.marketkit.store.basket.orderSummary
 import dev.marketkit.store.basket.quoteBasket
 import dev.marketkit.store.data.storefronts
+import dev.marketkit.store.order.DemoReceipt
 import dev.marketkit.tokens.MarketKitBrand
 import java.util.Locale
 import java.util.UUID
@@ -24,7 +26,7 @@ internal class CheckoutViewModel(
         val delivery: CheckoutDelivery = CheckoutDelivery.Standard,
         val validationAttempt: Int = 0,
         val basketChanged: Boolean = false,
-        val receipt: DemoReceipt? = null,
+        val completed: Boolean = false,
     )
 
     private val products = storefronts.getValue(brand).products
@@ -42,21 +44,27 @@ internal class CheckoutViewModel(
     }
 
     @MainThread
-    fun placeDemoOrder(reviewed: CheckoutState) {
+    fun placeDemoOrder(reviewed: CheckoutState): DemoReceipt? {
         val form = draft.value
-        if (form.receipt != null || reviewed.quote.lines.isEmpty()) return
+        if (form.completed || reviewed.quote.lines.isEmpty()) return null
         if (validateCheckout(form.fields).isNotEmpty()) {
             draft.value = form.copy(validationAttempt = form.validationAttempt + 1)
-            return
+            return null
         }
         val quantities = reviewed.quote.lines.associate { it.product.id to it.quantity }
         val reference = "MK-" + UUID.randomUUID().toString().take(8).uppercase(Locale.ROOT)
-        val receipt = DemoReceipt(reference, reviewed.total, form.delivery)
+        val receipt = DemoReceipt(
+            reference = reference,
+            summary = reviewed.quote.orderSummary(reviewed.deliveryFee),
+            deliveryLabel = form.delivery.label,
+            deliveryEstimate = form.delivery.estimate,
+        )
         if (form.delivery != reviewed.delivery || !baskets.complete(brand, quantities)) {
             draft.value = form.copy(basketChanged = true)
-            return
+            return null
         }
-        draft.value = Draft(receipt = receipt)
+        draft.value = Draft(completed = true)
+        return receipt
     }
 
     private fun toUiState(form: Draft, quantities: Map<String, Int>) = CheckoutState(
@@ -66,6 +74,5 @@ internal class CheckoutViewModel(
         errors = if (form.validationAttempt > 0) validateCheckout(form.fields) else emptyMap(),
         validationAttempt = form.validationAttempt,
         basketChanged = form.basketChanged,
-        receipt = form.receipt,
     )
 }

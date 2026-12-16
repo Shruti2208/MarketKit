@@ -29,6 +29,8 @@ import dev.marketkit.store.details.ProductDetails
 import dev.marketkit.store.details.ProductDetailsActions
 import dev.marketkit.store.details.ProductUnavailable
 import dev.marketkit.store.home.StoreHome
+import dev.marketkit.store.order.DemoReceipt
+import dev.marketkit.store.order.OrderConfirmation
 import dev.marketkit.store.state.StoreActions
 import dev.marketkit.store.state.StoreDestination
 import dev.marketkit.store.state.StoreState
@@ -38,6 +40,8 @@ private const val ProductId = "productId"
 private const val DetailsRoute = "product/{$ProductId}"
 private const val BasketRoute = "basket"
 private const val CheckoutRoute = "checkout"
+private const val ConfirmationRoute = "order-confirmation"
+private const val ReceiptKey = "demoReceipt"
 
 @Composable
 internal fun StoreApp(state: StoreState, model: StoreViewModel, baskets: BasketRepository) {
@@ -99,7 +103,7 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel, baskets: BasketR
         )
     }
     val currentState by rememberUpdatedState(state)
-    val showNavigation = route != DetailsRoute && route != BasketRoute && route != CheckoutRoute
+    val showNavigation = route == null || StoreDestination.entries.any { it.name == route }
     StoreFrame(state, currentSection, actions, showNavigation = showNavigation) {
         NavHost(nav, startDestination = StoreDestination.Home.name) {
             composable(StoreDestination.Home.name) { StoreHome(currentState, actions) }
@@ -126,9 +130,21 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel, baskets: BasketR
                     back = { nav.popBackStack() },
                     edit = checkout::edit,
                     selectDelivery = checkout::selectDelivery,
-                    placeDemoOrder = { checkout.placeDemoOrder(checkoutState) },
-                    continueShopping = { actions.selectSection(StoreDestination.Home) },
+                    placeDemoOrder = {
+                        checkout.placeDemoOrder(checkoutState)?.let { receipt ->
+                            nav.navigate(ConfirmationRoute) {
+                                popUpTo(nav.graph.findStartDestination().id)
+                                launchSingleTop = true
+                            }
+                            nav.currentBackStackEntry?.savedStateHandle?.set(ReceiptKey, receipt)
+                        }
+                    },
                 )
+            }
+            composable(ConfirmationRoute) { confirmationEntry ->
+                val receipt by confirmationEntry.savedStateHandle
+                    .getStateFlow<DemoReceipt?>(ReceiptKey, null).collectAsStateWithLifecycle()
+                OrderConfirmation(receipt, continueShopping = { actions.selectSection(StoreDestination.Home) })
             }
             composable(DetailsRoute, arguments = listOf(navArgument(ProductId) { type = NavType.StringType })) { destination ->
                 val id = destination.arguments?.getString(ProductId)

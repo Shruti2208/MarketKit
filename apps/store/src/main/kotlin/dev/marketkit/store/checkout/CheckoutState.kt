@@ -44,8 +44,6 @@ internal enum class CheckoutDelivery(val label: String, val estimate: String) {
     }
 }
 
-internal data class DemoReceipt(val reference: String, val total: Int, val delivery: CheckoutDelivery)
-
 internal data class CheckoutState(
     val quote: BasketQuote,
     val fields: CheckoutFields = emptyMap(),
@@ -53,7 +51,6 @@ internal data class CheckoutState(
     val errors: Map<CheckoutField, String> = emptyMap(),
     val validationAttempt: Int = 0,
     val basketChanged: Boolean = false,
-    val receipt: DemoReceipt? = null,
 ) {
     val deliveryFee: Int get() = delivery.fee(quote)
     val total: Int get() = quote.subtotal + deliveryFee

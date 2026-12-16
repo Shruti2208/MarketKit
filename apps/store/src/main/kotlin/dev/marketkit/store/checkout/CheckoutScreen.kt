@@ -23,7 +23,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import dev.marketkit.components.MkBadge
 import dev.marketkit.components.MkButton
 import dev.marketkit.components.MkButtonSize
 import dev.marketkit.components.MkCard
@@ -32,8 +31,9 @@ import dev.marketkit.components.MkGlyph
 import dev.marketkit.components.MkIcon
 import dev.marketkit.components.MkIconButton
 import dev.marketkit.foundation.MarketKitTheme
-import dev.marketkit.store.basket.BasketSummary
+import dev.marketkit.store.basket.orderSummary
 import dev.marketkit.store.data.price
+import dev.marketkit.store.order.OrderSummaryCard
 
 @Composable
 internal fun CheckoutScreen(
@@ -42,16 +42,14 @@ internal fun CheckoutScreen(
     edit: (CheckoutField, String) -> Unit,
     selectDelivery: (CheckoutDelivery) -> Unit,
     placeDemoOrder: () -> Unit,
-    continueShopping: () -> Unit,
 ) {
     val spacing = MarketKitTheme.spacing
     val scroll = rememberScrollState()
-    val receipt = state.receipt
-    val canSubmit = receipt == null && state.quote.lines.isNotEmpty()
+    val canSubmit = state.quote.lines.isNotEmpty()
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(state.validationAttempt, state.basketChanged, receipt) {
-        if (state.errors.isNotEmpty() || state.basketChanged || receipt != null) scroll.scrollTo(0)
+    LaunchedEffect(state.validationAttempt, state.basketChanged) {
+        if (state.errors.isNotEmpty() || state.basketChanged) scroll.scrollTo(0)
     }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -69,7 +67,6 @@ internal fun CheckoutScreen(
                 verticalArrangement = Arrangement.spacedBy(spacing.md),
             ) {
                 when {
-                    receipt != null -> DemoOrderResult(receipt, continueShopping)
                     !canSubmit -> CheckoutNotice("Your basket is empty", "Add a product to start a demo order.", back)
                     else -> {
                         DemoPaymentNote()
@@ -82,7 +79,7 @@ internal fun CheckoutScreen(
                         CheckoutContactFields(state, edit)
                         CheckoutAddressFields(state, edit)
                         CheckoutDeliveryOptions(state, selectDelivery)
-                        BasketSummary(state.quote, deliveryFee = state.deliveryFee, deliveryLabel = "Delivery", showItems = true)
+                        OrderSummaryCard(state.quote.orderSummary(state.deliveryFee), deliveryLabel = "Delivery", showItems = true)
                     }
                 }
             }
@@ -150,23 +147,6 @@ private fun CheckoutFooter(total: Int, submit: () -> Unit) {
                 }
                 MkButton("Place demo order", submit, Modifier.fillMaxWidth(), size = MkButtonSize.Large)
             }
-        }
-    }
-}
-
-@Composable
-private fun DemoOrderResult(receipt: DemoReceipt, continueShopping: () -> Unit) {
-    val spacing = MarketKitTheme.spacing
-    MkCard(tone = MkCardTone.Subtle, modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
-        Column(
-            Modifier.padding(spacing.lg),
-            verticalArrangement = Arrangement.spacedBy(spacing.sm),
-        ) {
-            MkBadge("Simulation complete")
-            Text("Demo order placed", Modifier.semantics { heading() }, style = MarketKitTheme.typography.headlineMedium)
-            Text("Order reference ${receipt.reference}", style = MarketKitTheme.typography.bodyLarge)
-            Text("${receipt.delivery.label} delivery · ${price(receipt.total)}", style = MarketKitTheme.typography.bodyMedium)
-            MkButton("Continue shopping", continueShopping, Modifier.fillMaxWidth())
         }
     }
 }

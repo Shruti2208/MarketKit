@@ -61,6 +61,12 @@ The Basket route replaces the preview dialog. It opens from Home, Catalogue or P
 
 Checkout reads the current storefront’s basket through the same in-memory repository that Store uses. Its own Navigation Compose ViewModel holds contact and address fields, validation, delivery choice and the demo result. Standard delivery uses the Basket estimate, and Express costs £6.50. Prices stay in integer pence.
 
-Submission uses sample contact and delivery details and requests no payment information. It clears only the reviewed basket for the active brand and displays a local demo reference in Checkout. The checkout form is held in memory for the route and cleared when the order is placed.
+Submission uses sample contact and delivery details and requests no payment information. It clears only the reviewed basket for the active brand and passes a local demo receipt to Order Confirmation. The checkout form is held in memory for the route and cleared when the order is placed.
 
 `CheckoutPreviews.kt` defines six previews for Bloom, Mono and Volt in light and dark mode.
+
+## Step 7 handoff
+
+A successful demo order opens a dedicated Order Confirmation destination. It shows the reference, purchased items, delivery method and estimate, and the final total. The receipt is a snapshot stored with the navigation entry, so the summary survives recreation after Checkout clears the basket. It contains no contact, address or payment fields.
+
+Continue shopping and system Back return to the active storefront Home. `OrderConfirmationPreviews.kt` defines six previews covering all three brands in light and dark mode.

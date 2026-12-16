@@ -26,7 +26,6 @@ private fun CheckoutPreview(@PreviewParameter(StorePreviewThemes::class) state: 
                 edit = { _, _ -> },
                 selectDelivery = {},
                 placeDemoOrder = {},
-                continueShopping = {},
             )
         }
     }

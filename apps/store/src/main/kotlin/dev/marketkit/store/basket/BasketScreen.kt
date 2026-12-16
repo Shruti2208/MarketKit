@@ -28,6 +28,7 @@ import dev.marketkit.components.MkGlyph
 import dev.marketkit.components.MkIcon
 import dev.marketkit.components.MkIconButton
 import dev.marketkit.foundation.MarketKitTheme
+import dev.marketkit.store.order.OrderSummaryCard
 
 @Composable
 internal fun BasketScreen(
@@ -64,7 +65,7 @@ internal fun BasketScreen(
                         )
                         if (index < quote.lines.lastIndex) HorizontalDivider(color = colors.border)
                     }
-                    item(key = "summary") { BasketSummary(quote) }
+                    item(key = "summary") { OrderSummaryCard(quote.orderSummary()) }
                 }
             }
             if (quote.lines.isNotEmpty()) {
