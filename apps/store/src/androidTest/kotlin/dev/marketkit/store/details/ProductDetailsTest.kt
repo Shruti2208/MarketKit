@@ -40,8 +40,9 @@ class ProductDetailsTest {
         compose.onNodeWithText("Add to basket").performClick()
         compose.onNodeWithText("Added 3 items").assertExists()
         compose.onNodeWithText("View basket").performClick()
-        compose.onNodeWithText("Organic avocados × 3 · £10.50").assertExists()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithContentDescription("Quantity for Organic avocados: 3").assertExists()
+        compose.onNode(hasText("Subtotal") and hasText("£10.50")).assertExists()
+        compose.onNodeWithContentDescription("Back from basket").performClick()
         compose.onNodeWithContentDescription("Back").performClick()
         compose.onNodeWithContentDescription("Basket, 3 items").assertExists()
     }

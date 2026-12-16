@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
@@ -51,7 +50,7 @@ internal fun StoreNavigation(section: StoreDestination, basketCount: Int, action
                     actions.selectSection(StoreDestination.Explore)
                 }
                 if (section == StoreDestination.Explore) {
-                    StoreNavItem("Basket", MkGlyph.Bag, count = basketCount) { actions.show(StoreSheet.Basket) }
+                    StoreNavItem("Basket", MkGlyph.Bag, count = basketCount, onClick = actions.openBasket)
                 } else {
                     StoreNavItem("Saved", MkGlyph.Heart, section == StoreDestination.Saved) {
                         actions.selectSection(StoreDestination.Saved)

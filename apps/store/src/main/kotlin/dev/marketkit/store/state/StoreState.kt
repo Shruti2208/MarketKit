@@ -5,7 +5,7 @@ import dev.marketkit.tokens.MarketKitBrand
 
 internal enum class Appearance { System, Light, Dark }
 internal enum class StoreDestination { Home, Explore, Saved }
-internal enum class StoreSheet { Brands, Basket, Preferences }
+internal enum class StoreSheet { Brands, Preferences }
 
 internal data class StoreState(
     val brand: MarketKitBrand,

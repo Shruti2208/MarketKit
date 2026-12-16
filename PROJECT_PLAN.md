@@ -47,6 +47,12 @@ The Catalogue and Home share the product card, brand theme and local product fix
 
 ## Step 4 handoff
 
-Product cards on Home and Catalogue open a dedicated Product Details route. The screen shows a full product photo and a swipeable close-up crop, stock and pricing, a quantity stepper, saved and share actions, and an expandable description. The basket action uses the selected quantity and enforces the fixture stock limit. The existing basket preview remains available after adding items.
+Product cards on Home and Catalogue open a dedicated Product Details route. The screen shows a full product photo and a swipeable close-up crop, stock and pricing, a quantity stepper, saved and share actions, and an expandable description. The basket action uses the selected quantity and enforces the fixture stock limit. After adding items, View basket opens the Basket screen introduced in Step 5.
 
 `ProductDetailsPreviews.kt` defines six Compose previews for Bloom, Mono and Volt in light and dark mode. The full Basket screen is Step 5.
+
+## Step 5 handoff
+
+The Basket route replaces the preview dialog. It opens from Home, Catalogue or Product Details and returns to the invoking screen. Quantities stay within fixture stock, and the item menu removes a line. The summary uses integer pence and estimates standard delivery at £3.50, with free delivery from £25.00. A brand’s basket lives for the current app session.
+
+`BasketPreviews.kt` defines six previews with sample baskets. The Checkout button is disabled for this milestone.

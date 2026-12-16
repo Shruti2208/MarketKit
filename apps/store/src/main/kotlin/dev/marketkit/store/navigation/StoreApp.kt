@@ -14,6 +14,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import dev.marketkit.store.basket.BasketScreen
+import dev.marketkit.store.basket.quoteBasket
 import dev.marketkit.store.catalogue.CatalogueActions
 import dev.marketkit.store.catalogue.ProductCatalogue
 import dev.marketkit.store.data.price
@@ -24,23 +26,27 @@ import dev.marketkit.store.details.ProductUnavailable
 import dev.marketkit.store.home.StoreHome
 import dev.marketkit.store.state.StoreActions
 import dev.marketkit.store.state.StoreDestination
-import dev.marketkit.store.state.StoreSheet
 import dev.marketkit.store.state.StoreState
 import dev.marketkit.store.state.StoreViewModel
 
 private const val ProductId = "productId"
 private const val DetailsRoute = "product/{$ProductId}"
+private const val BasketRoute = "basket"
 
 @Composable
 internal fun StoreApp(state: StoreState, model: StoreViewModel) {
     val context = LocalContext.current
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
-    val currentSection = StoreDestination.entries.firstOrNull { it.name == entry?.destination?.route } ?: StoreDestination.Home
+    val route = entry?.destination?.route
+    val currentSection = StoreDestination.entries.firstOrNull { it.name == route } ?: StoreDestination.Home
     val openProduct: (String) -> Unit = remember(nav) { { id ->
         nav.navigate("product/${Uri.encode(id)}") { launchSingleTop = true }
     } }
-    val actions = remember(model, nav, openProduct) {
+    val openBasket: () -> Unit = remember(nav) {
+        { nav.navigate(BasketRoute) { launchSingleTop = true } }
+    }
+    val actions = remember(model, nav, openProduct, openBasket) {
         fun navigate(section: StoreDestination) {
             nav.navigate(section.name) {
                 popUpTo(nav.graph.findStartDestination().id)
@@ -67,6 +73,7 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel) {
             selectAppearance = model::selectAppearance,
             show = model::show,
             openProduct = openProduct,
+            openBasket = openBasket,
             toggleSaved = model::toggleSaved,
             add = model::add,
         )
@@ -86,12 +93,20 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel) {
         )
     }
     val currentState by rememberUpdatedState(state)
-    StoreFrame(state, currentSection, actions, showNavigation = entry?.destination?.route != DetailsRoute) {
+    StoreFrame(state, currentSection, actions, showNavigation = route != DetailsRoute && route != BasketRoute) {
         NavHost(nav, startDestination = StoreDestination.Home.name) {
             composable(StoreDestination.Home.name) { StoreHome(currentState, actions) }
             composable(StoreDestination.Saved.name) { StoreHome(currentState, actions, savedOnly = true) }
             composable(StoreDestination.Explore.name) {
                 ProductCatalogue(currentState.brand, currentState.catalogue, currentState.saved, catalogueActions, currentState.basket)
+            }
+            composable(BasketRoute) {
+                val products = storefronts.getValue(currentState.brand).products
+                BasketScreen(
+                    quote = quoteBasket(products, currentState.basket),
+                    back = { nav.popBackStack() },
+                    setQuantity = model::setBasketQuantity,
+                )
             }
             composable(DetailsRoute, arguments = listOf(navArgument(ProductId) { type = NavType.StringType })) { destination ->
                 val id = destination.arguments?.getString(ProductId)
@@ -115,7 +130,7 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel) {
                                 context.startActivity(Intent.createChooser(share, "Share product"))
                             },
                             add = { count -> model.addQuantity(product.id, count) },
-                            viewBasket = { model.show(StoreSheet.Basket) },
+                            viewBasket = openBasket,
                         ),
                     )
                 }

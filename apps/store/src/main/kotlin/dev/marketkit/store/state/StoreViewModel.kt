@@ -74,9 +74,24 @@ internal class StoreViewModel(application: Application) : AndroidViewModel(appli
             val product = storefronts.getValue(current.brand).products.firstOrNull { it.id == id } ?: return false
             val existing = current.basket[id] ?: 0
             if (quantity > product.stock - existing) return false
-            val basket = current.basket + (id to existing + quantity)
-            val next = current.copy(baskets = current.baskets + (current.brand to basket))
+            val next = current.withBasketQuantity(id, existing + quantity)
             if (state.compareAndSet(current, next)) return true
         }
+    }
+
+    fun setBasketQuantity(id: String, quantity: Int) {
+        state.update { current ->
+            val product = storefronts.getValue(current.brand).products.firstOrNull { it.id == id }
+            if (product != null && id in current.basket && quantity in 0..product.stock) {
+                current.withBasketQuantity(id, quantity)
+            } else {
+                current
+            }
+        }
+    }
+
+    private fun StoreState.withBasketQuantity(id: String, quantity: Int): StoreState {
+        val updated = if (quantity == 0) basket - id else basket + (id to quantity)
+        return copy(baskets = baskets + (brand to updated))
     }
 }

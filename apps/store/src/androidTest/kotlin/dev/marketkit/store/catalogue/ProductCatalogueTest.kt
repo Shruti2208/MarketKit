@@ -46,8 +46,8 @@ class ProductCatalogueTest {
         compose.onNodeWithText("Vine tomatoes").assertExists()
         compose.onNodeWithContentDescription("Add Vine tomatoes to basket").performClick()
         compose.onNodeWithContentDescription("Basket, 1 item").performClick()
-        compose.onNodeWithText("Subtotal £1.80").assertExists()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNode(hasText("Subtotal") and hasText("£1.80")).assertExists()
+        compose.onNodeWithContentDescription("Back from basket").performClick()
         compose.onNodeWithContentDescription("Back to Home").performClick()
         compose.onNodeWithContentDescription("Basket, 1 item").assertExists()
     }

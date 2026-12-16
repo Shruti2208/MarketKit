@@ -40,6 +40,7 @@ internal val PreviewStoreActions = StoreActions(
     selectAppearance = {},
     show = {},
     openProduct = {},
+    openBasket = {},
     toggleSaved = {},
     add = {},
 )

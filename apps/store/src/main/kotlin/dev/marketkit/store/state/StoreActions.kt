@@ -11,6 +11,7 @@ internal class StoreActions(
     val selectAppearance: (Appearance) -> Unit,
     val show: (StoreSheet?) -> Unit,
     val openProduct: (String) -> Unit,
+    val openBasket: () -> Unit,
     val toggleSaved: (String) -> Unit,
     val add: (String) -> Unit,
 )

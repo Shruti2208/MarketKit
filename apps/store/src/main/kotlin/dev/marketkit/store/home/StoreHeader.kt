@@ -48,7 +48,7 @@ internal fun StoreHeader(state: StoreState, store: Storefront, actions: StoreAct
         Box(Modifier.size(sizing.touchTarget)) {
             val count = state.basketCount
             val label = if (count == 1) "Basket, 1 item" else "Basket, $count items"
-            MkIconButton(MkGlyph.Bag, label, { actions.show(StoreSheet.Basket) })
+            MkIconButton(MkGlyph.Bag, label, actions.openBasket)
             if (state.basketCount > 0) {
                 Box(Modifier.align(Alignment.TopEnd)) {
                     MkBadge(state.basketCount.toString(), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
