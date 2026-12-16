@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.marketkit.store.MainActivity
+import dev.marketkit.store.testing.chooseStoreAppearance
 import dev.marketkit.store.testing.clearSessionBaskets
 import java.io.File
 import java.util.Locale
@@ -81,25 +82,20 @@ class ProductCatalogueTest {
                 compose.onNodeWithText("Explore").performClick()
                 compose.onNodeWithText(featured).assertExists()
                 for (appearance in listOf("Light", "Dark")) {
-                    chooseAppearance(appearance)
+                    compose.chooseStoreAppearance(appearance)
                     compose.onNodeWithText(featured).assertExists()
                     captureIfRequested(brand, appearance)
                 }
                 compose.onNodeWithContentDescription("Back to Home").performClick()
             }
         } finally {
-            chooseAppearance("System")
+            compose.chooseStoreAppearance("System")
         }
     }
 
     private fun chooseBrand(brand: String) {
         compose.onNodeWithContentDescription("Switch storefront").performClick()
         compose.onNode(hasText(brand) and hasClickAction()).performClick()
-    }
-
-    private fun chooseAppearance(mode: String) {
-        compose.onNodeWithText("Profile").performClick()
-        compose.onNodeWithText(mode).performClick()
     }
 
     private fun captureIfRequested(brand: String, appearance: String) {

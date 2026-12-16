@@ -70,3 +70,9 @@ Submission uses sample contact and delivery details and requests no payment info
 A successful demo order opens a dedicated Order Confirmation destination. It shows the reference, purchased items, delivery method and estimate, and the final total. The receipt is a snapshot stored with the navigation entry, so the summary survives recreation after Checkout clears the basket. It contains no contact, address or payment fields.
 
 Continue shopping and system Back return to the active storefront Home. `OrderConfirmationPreviews.kt` defines six previews covering all three brands in light and dark mode.
+
+## Step 8 handoff
+
+Store Settings opens from the Store navigation bar. It reuses the existing saved storefront and appearance preferences, updates the current theme immediately and returns to the screen that opened it. The Store app and shared design-system versions come from their respective build metadata. The accessibility section explains text scaling, TalkBack and where Android keeps those settings.
+
+`StoreSettingsPreviews.kt` defines six Compose previews for Bloom, Mono and Volt in light and dark mode.

@@ -8,10 +8,10 @@ internal class StoreActions(
     val selectSection: (StoreDestination) -> Unit,
     val selectCategory: (String) -> Unit,
     val selectBrand: (MarketKitBrand) -> Unit,
-    val selectAppearance: (Appearance) -> Unit,
     val show: (StoreSheet?) -> Unit,
     val openProduct: (String) -> Unit,
     val openBasket: () -> Unit,
+    val openSettings: () -> Unit,
     val toggleSaved: (String) -> Unit,
     val add: (String) -> Unit,
 )

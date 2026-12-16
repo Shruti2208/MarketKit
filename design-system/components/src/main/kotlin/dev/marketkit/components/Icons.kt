@@ -25,6 +25,7 @@ enum class MkGlyph(internal val data: String, internal val directional: Boolean 
     Home("M3,10 L12,3 L21,10 V20 H15 V14 H9 V20 H3 Z"),
     Grid("M3,3 H10 V10 H3 Z M14,3 H21 V10 H14 Z M3,14 H10 V21 H3 Z M14,14 H21 V21 H14 Z"),
     Bag("M4,9 H20 L18.5,21 H5.5 Z M8,10 V7 A4,4 0 0,1 16,7 V10"),
+    Settings("M10,3 H14 L14.5,6 L17,7 L19.5,6 L21,9 L19,11 V13 L21,15 L19.5,18 L17,17 L14.5,18 L14,21 H10 L9.5,18 L7,17 L4.5,18 L3,15 L5,13 V11 L3,9 L4.5,6 L7,7 L9.5,6 Z M15,12 A3,3 0 1,1 9,12 A3,3 0 1,1 15,12"),
     Profile("M4,21 V19 A8,8 0 0,1 20,19 V21 M16,7 A4,4 0 1,1 8,7 A4,4 0 1,1 16,7"),
     Search("M16,10 A6,6 0 1,1 4,10 A6,6 0 1,1 16,10 M15,15 L21,21"),
     Back("M20,12 H4 M11,5 L4,12 L11,19", true),
@@ -41,6 +42,7 @@ enum class MkGlyph(internal val data: String, internal val directional: Boolean 
     Filter("M3,6 H10 M14,6 H21 M10,4 V8 M14,4 V8 M3,12 H15 M19,12 H21 M15,10 V14 M19,10 V14 M3,18 H7 M11,18 H21 M7,16 V20 M11,16 V20"),
     Share("M7,12 L17,6 M7,12 L17,18 M8,12 A3,3 0 1,1 2,12 A3,3 0 1,1 8,12 M22,5 A3,3 0 1,1 16,5 A3,3 0 1,1 22,5 M22,19 A3,3 0 1,1 16,19 A3,3 0 1,1 22,19"),
     More("M12,4 A1,1 0 1,1 12,6 A1,1 0 1,1 12,4 M12,11 A1,1 0 1,1 12,13 A1,1 0 1,1 12,11 M12,18 A1,1 0 1,1 12,20 A1,1 0 1,1 12,18"),
+    Info("M21,12 A9,9 0 1,1 3,12 A9,9 0 1,1 21,12 M12,11 V16 M12,8 V8.1"),
     Lock("M5,10 H19 V21 H5 Z M8,10 V7 A4,4 0 0,1 16,7 V10 M12,14 V17"),
 }
 

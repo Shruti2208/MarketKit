@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.marketkit.store.MainActivity
+import dev.marketkit.store.testing.chooseStoreAppearance
 import dev.marketkit.store.testing.clearSessionBaskets
 import java.io.File
 import java.util.Locale
@@ -83,7 +84,7 @@ class BasketTest {
                 chooseBrand(brand)
                 products.forEach(::addFromHome)
                 for (appearance in listOf("Light", "Dark")) {
-                    chooseAppearance(appearance)
+                    compose.chooseStoreAppearance(appearance)
                     openBasket(products.size)
                     compose.onNodeWithText("Your basket").assertExists()
                     compose.onNodeWithText(products.first()).assertExists()
@@ -94,7 +95,7 @@ class BasketTest {
         } finally {
             val basketBack = compose.onAllNodesWithContentDescription("Back from basket").fetchSemanticsNodes()
             if (basketBack.isNotEmpty()) compose.onNodeWithContentDescription("Back from basket").performClick()
-            chooseAppearance("System")
+            compose.chooseStoreAppearance("System")
         }
     }
 
@@ -107,11 +108,6 @@ class BasketTest {
     private fun chooseBrand(brand: String) {
         compose.onNodeWithContentDescription("Switch storefront").performScrollTo().performClick()
         compose.onNode(hasText(brand) and hasClickAction()).performClick()
-    }
-
-    private fun chooseAppearance(mode: String) {
-        compose.onNodeWithText("Profile").performClick()
-        compose.onNodeWithText(mode).performClick()
     }
 
     private fun openBasket(count: Int) {

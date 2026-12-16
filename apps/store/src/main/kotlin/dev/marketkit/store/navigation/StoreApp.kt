@@ -31,6 +31,7 @@ import dev.marketkit.store.details.ProductUnavailable
 import dev.marketkit.store.home.StoreHome
 import dev.marketkit.store.order.DemoReceipt
 import dev.marketkit.store.order.OrderConfirmation
+import dev.marketkit.store.settings.StoreSettings
 import dev.marketkit.store.state.StoreActions
 import dev.marketkit.store.state.StoreDestination
 import dev.marketkit.store.state.StoreState
@@ -41,6 +42,7 @@ private const val DetailsRoute = "product/{$ProductId}"
 private const val BasketRoute = "basket"
 private const val CheckoutRoute = "checkout"
 private const val ConfirmationRoute = "order-confirmation"
+private const val SettingsRoute = "settings"
 private const val ReceiptKey = "demoReceipt"
 
 @Composable
@@ -80,10 +82,10 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel, baskets: BasketR
                 model.selectBrand(brand)
                 navigate(StoreDestination.Home)
             },
-            selectAppearance = model::selectAppearance,
             show = model::show,
             openProduct = openProduct,
             openBasket = openBasket,
+            openSettings = { nav.navigate(SettingsRoute) { launchSingleTop = true } },
             toggleSaved = model::toggleSaved,
             add = model::add,
         )
@@ -110,6 +112,15 @@ internal fun StoreApp(state: StoreState, model: StoreViewModel, baskets: BasketR
             composable(StoreDestination.Saved.name) { StoreHome(currentState, actions, savedOnly = true) }
             composable(StoreDestination.Explore.name) {
                 ProductCatalogue(currentState.brand, currentState.catalogue, currentState.saved, catalogueActions, currentState.basket)
+            }
+            composable(SettingsRoute) {
+                StoreSettings(
+                    brand = currentState.brand,
+                    appearance = currentState.appearance,
+                    back = { nav.popBackStack() },
+                    selectBrand = model::selectBrand,
+                    selectAppearance = model::selectAppearance,
+                )
             }
             composable(BasketRoute) {
                 val products = storefronts.getValue(currentState.brand).products

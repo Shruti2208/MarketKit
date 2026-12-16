@@ -30,7 +30,6 @@ import dev.marketkit.components.MkIcon
 import dev.marketkit.foundation.MarketKitTheme
 import dev.marketkit.store.state.StoreActions
 import dev.marketkit.store.state.StoreDestination
-import dev.marketkit.store.state.StoreSheet
 
 @Composable
 internal fun StoreNavigation(section: StoreDestination, basketCount: Int, actions: StoreActions) {
@@ -56,7 +55,7 @@ internal fun StoreNavigation(section: StoreDestination, basketCount: Int, action
                         actions.selectSection(StoreDestination.Saved)
                     }
                 }
-                StoreNavItem("Profile", MkGlyph.Profile) { actions.show(StoreSheet.Preferences) }
+                StoreNavItem("Settings", MkGlyph.Settings, onClick = actions.openSettings)
             }
         }
     }

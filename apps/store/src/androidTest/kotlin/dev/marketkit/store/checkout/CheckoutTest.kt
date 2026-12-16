@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.marketkit.store.MainActivity
+import dev.marketkit.store.testing.chooseStoreAppearance
 import dev.marketkit.store.testing.clearSessionBaskets
 import dev.marketkit.store.testing.enterCheckoutField
 import dev.marketkit.store.testing.fillSampleCheckout
@@ -84,7 +85,7 @@ class CheckoutTest {
                 chooseBrand(brand)
                 addFromHome(product)
                 for (appearance in listOf("Light", "Dark")) {
-                    chooseAppearance(appearance)
+                    compose.chooseStoreAppearance(appearance)
                     openCheckout(1)
                     compose.onNodeWithText("Simulated payment").assertExists()
                     captureIfRequested(brand, appearance)
@@ -95,18 +96,13 @@ class CheckoutTest {
         } finally {
             returnFrom("Back from checkout")
             returnFrom("Back from basket")
-            chooseAppearance("System")
+            compose.chooseStoreAppearance("System")
         }
     }
 
     private fun chooseBrand(brand: String) {
         compose.onNodeWithContentDescription("Switch storefront").performScrollTo().performClick()
         compose.onNode(hasText(brand) and hasClickAction()).performClick()
-    }
-
-    private fun chooseAppearance(mode: String) {
-        compose.onNodeWithText("Profile").performClick()
-        compose.onNodeWithText(mode).performClick()
     }
 
     private fun addFromHome(product: String) {

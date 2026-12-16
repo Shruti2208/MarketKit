@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import dev.marketkit.foundation.MarketKitTheme
 import dev.marketkit.store.state.StoreActions
 import dev.marketkit.store.state.StoreDestination
+import dev.marketkit.store.state.StoreSheet
 import dev.marketkit.store.state.StoreState
 
 @Composable
@@ -30,6 +31,6 @@ internal fun StoreFrame(
             Box(Modifier.weight(1f).fillMaxWidth()) { content() }
             if (showNavigation) StoreNavigation(section, state.basketCount, actions)
         }
-        state.sheet?.let { StoreDialog(it, state, actions) }
+        if (state.sheet == StoreSheet.Brands) StorefrontDialog(state, actions)
     }
 }

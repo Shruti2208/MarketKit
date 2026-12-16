@@ -37,10 +37,10 @@ internal val PreviewStoreActions = StoreActions(
     selectSection = {},
     selectCategory = {},
     selectBrand = {},
-    selectAppearance = {},
     show = {},
     openProduct = {},
     openBasket = {},
+    openSettings = {},
     toggleSaved = {},
     add = {},
 )
