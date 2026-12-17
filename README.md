@@ -2,6 +2,8 @@
 
 MarketKit is a fictional commerce platform built with Kotlin and Jetpack Compose. Its two Android apps share the same components across Bloom, Mono and Volt in light and dark mode.
 
+[View the MarketKit showcase](https://shruti2208.github.io/MarketKit/)
+
 ## Studio component catalogue
 
 Open **MarketKit Studio → Browse components** to explore the nine shared components. Search by name or use case, such as `basket count`, or narrow the list with a category filter. Expand an entry for a live example, usage notes and API parameters. The theme control switches brand and appearance while keeping you in the catalogue.
