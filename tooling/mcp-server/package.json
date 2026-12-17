@@ -1,0 +1,22 @@
+{
+  "name": "marketkit-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "node test/demo.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0"
+  }
+}

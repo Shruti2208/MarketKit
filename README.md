@@ -15,6 +15,30 @@ The screenshots below are from the Android emulator. Select one to see it full s
 
 Studio also includes an [interactive sampler](docs/screenshots/studio/comparison.png) for the shared form, badge and button states.
 
+## MarketKit MCP
+
+Coding agents can search the nine shared Compose components and look up Kotlin APIs, usage examples, semantic tokens and accessibility guidance.
+
+### Delivery summary demo
+
+These screenshots show the Compose demo running on the Android emulator in Bloom light mode.
+
+| Before tapping **Continue** | After tapping **Continue** |
+| --- | --- |
+| <a href="docs/screenshots/mcp-demo/bloom-light-before.png"><img src="docs/screenshots/mcp-demo/bloom-light-before.png" alt="Bloom delivery summary with a Continue button" width="220"></a> | <a href="docs/screenshots/mcp-demo/bloom-light-after.png"><img src="docs/screenshots/mcp-demo/bloom-light-after.png" alt="Bloom delivery summary showing Delivery option confirmed" width="220"></a> |
+
+To try the UI, select the **debug** build variant in Android Studio and open [McpDeliverySummaryPreviews.kt](apps/studio/src/debug/kotlin/dev/marketkit/studio/preview/McpDeliverySummaryPreviews.kt). Choose **Split** or **Design** to see the three brands in light and dark mode. Enable **Interactive Mode**, then click **Continue**. The button is replaced by **Delivery option confirmed**.
+
+To test component discovery, run these commands from the repository root with Node.js 22 or newer and npm installed:
+
+```sh
+npm --prefix tooling/mcp-server ci
+npm --prefix tooling/mcp-server test
+npm --prefix tooling/mcp-server run demo
+```
+
+The test command builds the server and checks it against the shared Kotlin API. The demo runs a local MCP client and returns `MkCard` for **delivery summary** and `MkButton` for **checkout**. See the [MCP setup guide](tooling/mcp-server/README.md) to connect your own coding agent.
+
 ## Store
 
 MarketKit Store demonstrates the design system in a shopping flow. Browse or search the catalogue, open product details, add items to your brand’s basket and place a demo order. Checkout uses sample delivery details and simulated payment. Settings saves the current storefront and appearance.
@@ -59,6 +83,7 @@ Select the **debug** build variant, open a preview file, then choose **Split** o
 | [Store `state/`](apps/store/src/main/kotlin/dev/marketkit/store/state) and [`data/`](apps/store/src/main/kotlin/dev/marketkit/store/data) | App state, actions and local product data |
 | [Studio `catalogue/`](apps/studio/src/main/kotlin/dev/marketkit/studio/catalogue) | Component search, usage notes and live examples |
 | [Studio `ui/`](apps/studio/src/main/kotlin/dev/marketkit/studio/ui) | Studio screen and interactive component sampler |
+| [MCP server](tooling/mcp-server) | Versioned component metadata, tool handlers and protocol tests |
 
 The shared modules layer from [tokens](design-system/tokens) through [foundation](design-system/foundation) to [components](design-system/components). Both apps consume the component library. Screen previews live in `src/debug`, and tests follow their feature packages in `src/test` and `src/androidTest`.
 

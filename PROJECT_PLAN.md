@@ -82,3 +82,7 @@ Store Settings opens from the Store navigation bar. It reuses the existing saved
 Browse components opens the Studio catalogue from the existing sampler. Search covers the names and use cases of all nine current shared components. Category filters refine the results, and each entry includes a live example, usage notes and API parameters. Theme changes apply across Studio, and navigating back restores the sampler’s state.
 
 `ComponentCataloguePreviews.kt` defines six Compose previews for Bloom, Mono and Volt in light and dark mode.
+
+## Step 10 handoff
+
+The local [MarketKit MCP server](tooling/mcp-server/README.md) gives coding agents read-only access to the nine shared components, Kotlin API examples, semantic token guidance and accessibility notes. Its tests compare the metadata with Kotlin and call the tools over stdio. The Studio delivery summary preview demonstrates a screen built with the components found through the server.
