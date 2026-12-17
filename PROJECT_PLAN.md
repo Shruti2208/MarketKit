@@ -90,3 +90,7 @@ The local [MarketKit MCP server](tooling/mcp-server/README.md) gives coding agen
 ## Step 11 handoff
 
 Six screenshot tests compare Studio’s nine shared component examples across Bloom, Mono and Volt in light and dark mode. Gradle renders them with Android’s Compose Preview screenshot engine, so local comparison does not require an emulator. The Android checks workflow runs the visual comparisons, existing unit tests and Android lint and uploads their reports. The README explains how to review differences and update the reference images after intentional design changes.
+
+## Step 12 handoff
+
+The six brand colour palettes now live in `design-system/tokens/brand-colors.json`. Gradle validates the palette shape and RGB values, generates the Kotlin used by Compose, and catches stale or missing generated output during the token module’s `check` task. The README walks through a colour change in MarketKit Studio. The existing palettes, typography, spacing and shapes retain their original values.

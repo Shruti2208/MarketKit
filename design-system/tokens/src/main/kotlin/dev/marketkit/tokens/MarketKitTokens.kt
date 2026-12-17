@@ -52,56 +52,29 @@ object ComponentTokens {
     const val ButtonWeight = 600
 }
 
-fun MarketKitBrand.tokens(dark: Boolean): BrandTokens = when (this) {
-    MarketKitBrand.Bloom -> BrandTokens(
-        colors = if (dark) {
-            SemanticColors(
-                0x131B14, 0x1D281E, 0x29382A, 0xF4F3E7, 0xC0CEB9, 0xA8D6A6,
-                0x113620, 0x344D33, 0xE5F2DB, 0x425541, 0x8BA184, 0xFFB4A9,
-            )
-        } else {
-            SemanticColors(
-                0xF6F5EB, 0xFFFEF7, 0xEEEDDC, 0x142419, 0x4F6050, 0x15552F,
-                PrimitiveTokens.White, 0xE5EACF, 0x25412A, 0xDADFCC, 0x778770, 0xA22921,
-            )
-        },
-        displayFamily = DisplayFamily.Serif,
-        panelRadius = 20,
-        controlRadius = 14,
-        smallRadius = 10,
-    )
-    MarketKitBrand.Mono -> BrandTokens(
-        colors = if (dark) {
-            SemanticColors(
-                0x151515, 0x202020, 0x292929, 0xF7F7F7, 0xC8C8C8, 0xF4F4F4,
-                0x171717, 0x3A3A3A, 0xF5F5F5, 0x414141, 0x939393, 0xFFB4A9,
-            )
-        } else {
-            SemanticColors(
-                0xF4F4F5, 0xFEFEFE, 0xEAEAEC, 0x151515, 0x535357, 0x191919,
-                PrimitiveTokens.White, 0xE5E5E7, PrimitiveTokens.Ink, 0xDCDCE0, 0x77777C, 0xA22921,
-            )
-        },
-        displayFamily = DisplayFamily.Sans,
-        panelRadius = 12,
-        controlRadius = 8,
-        smallRadius = 6,
-    )
-    MarketKitBrand.Volt -> BrandTokens(
-        colors = if (dark) {
-            SemanticColors(
-                0x101831, 0x192544, 0x223358, 0xF2F5FF, 0xBFCDEF, 0xAFC5FF,
-                0x082775, 0x2B4179, 0xE3EBFF, 0x344A78, 0x879DD1, 0xFFB4A9,
-            )
-        } else {
-            SemanticColors(
-                0xEBF1FF, 0xF8FAFF, 0xDDE7FC, 0x101D42, 0x455477, 0x073FD6,
-                PrimitiveTokens.White, 0xD6E3FF, 0x102C73, 0xCBD8F4, 0x667AA6, 0xA22921,
-            )
-        },
-        displayFamily = DisplayFamily.Sans,
-        panelRadius = 18,
-        controlRadius = 12,
-        smallRadius = 9,
-    )
+fun MarketKitBrand.tokens(dark: Boolean): BrandTokens {
+    val colors = generatedBrandColors(dark)
+    return when (this) {
+        MarketKitBrand.Bloom -> BrandTokens(
+            colors = colors,
+            displayFamily = DisplayFamily.Serif,
+            panelRadius = 20,
+            controlRadius = 14,
+            smallRadius = 10,
+        )
+        MarketKitBrand.Mono -> BrandTokens(
+            colors = colors,
+            displayFamily = DisplayFamily.Sans,
+            panelRadius = 12,
+            controlRadius = 8,
+            smallRadius = 6,
+        )
+        MarketKitBrand.Volt -> BrandTokens(
+            colors = colors,
+            displayFamily = DisplayFamily.Sans,
+            panelRadius = 18,
+            controlRadius = 12,
+            smallRadius = 9,
+        )
+    }
 }

@@ -1,0 +1,92 @@
+{
+  "Bloom": {
+    "light": {
+      "background": "#F6F5EB",
+      "surface": "#FFFEF7",
+      "subtle": "#EEEDDC",
+      "text": "#142419",
+      "muted": "#4F6050",
+      "action": "#15552F",
+      "onAction": "#FFFFFF",
+      "accent": "#E5EACF",
+      "onAccent": "#25412A",
+      "border": "#DADFCC",
+      "controlOutline": "#778770",
+      "error": "#A22921"
+    },
+    "dark": {
+      "background": "#131B14",
+      "surface": "#1D281E",
+      "subtle": "#29382A",
+      "text": "#F4F3E7",
+      "muted": "#C0CEB9",
+      "action": "#A8D6A6",
+      "onAction": "#113620",
+      "accent": "#344D33",
+      "onAccent": "#E5F2DB",
+      "border": "#425541",
+      "controlOutline": "#8BA184",
+      "error": "#FFB4A9"
+    }
+  },
+  "Mono": {
+    "light": {
+      "background": "#F4F4F5",
+      "surface": "#FEFEFE",
+      "subtle": "#EAEAEC",
+      "text": "#151515",
+      "muted": "#535357",
+      "action": "#191919",
+      "onAction": "#FFFFFF",
+      "accent": "#E5E5E7",
+      "onAccent": "#171717",
+      "border": "#DCDCE0",
+      "controlOutline": "#77777C",
+      "error": "#A22921"
+    },
+    "dark": {
+      "background": "#151515",
+      "surface": "#202020",
+      "subtle": "#292929",
+      "text": "#F7F7F7",
+      "muted": "#C8C8C8",
+      "action": "#F4F4F4",
+      "onAction": "#171717",
+      "accent": "#3A3A3A",
+      "onAccent": "#F5F5F5",
+      "border": "#414141",
+      "controlOutline": "#939393",
+      "error": "#FFB4A9"
+    }
+  },
+  "Volt": {
+    "light": {
+      "background": "#EBF1FF",
+      "surface": "#F8FAFF",
+      "subtle": "#DDE7FC",
+      "text": "#101D42",
+      "muted": "#455477",
+      "action": "#073FD6",
+      "onAction": "#FFFFFF",
+      "accent": "#D6E3FF",
+      "onAccent": "#102C73",
+      "border": "#CBD8F4",
+      "controlOutline": "#667AA6",
+      "error": "#A22921"
+    },
+    "dark": {
+      "background": "#101831",
+      "surface": "#192544",
+      "subtle": "#223358",
+      "text": "#F2F5FF",
+      "muted": "#BFCDEF",
+      "action": "#AFC5FF",
+      "onAction": "#082775",
+      "accent": "#2B4179",
+      "onAccent": "#E3EBFF",
+      "border": "#344A78",
+      "controlOutline": "#879DD1",
+      "error": "#FFB4A9"
+    }
+  }
+}

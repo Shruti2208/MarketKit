@@ -87,6 +87,21 @@ Select the **debug** build variant, open a preview file, then choose **Split** o
 
 The shared modules layer from [tokens](design-system/tokens) through [foundation](design-system/foundation) to [components](design-system/components). Both apps consume the component library. Screen previews live in `src/debug`, and tests follow their feature packages in `src/test` and `src/androidTest`.
 
+## Brand colours
+
+[Brand colours](design-system/tokens/brand-colors.json) is the source for the light and dark palettes for Bloom, Mono and Volt. Each palette names the colours by purpose, such as `action` for a primary button and `onAction` for its label.
+
+1. Edit a colour in `brand-colors.json` using `#RRGGBB` format.
+2. Generate the Kotlin and run the token checks from the repository root.
+
+   ```sh
+   ./gradlew :design-system:tokens:generateBrandColors :design-system:tokens:check
+   ```
+
+3. Run **MarketKit Studio** and select the edited brand and appearance. For example, change `Bloom.light.action` from `#15552F` to `#0C5962` and watch the **Apply label** button and selected theme controls change from green to teal.
+
+Commit the JSON and [generated Kotlin](design-system/tokens/src/main/kotlin/dev/marketkit/tokens/GeneratedBrandColors.kt) together. To check that the files match without changing them, run `./gradlew :design-system:tokens:checkBrandColors`. The same freshness check runs as part of the token module’s `check` task in GitHub Actions.
+
 ## Shared component screenshot tests
 
 The visual checks reuse all nine examples from Studio’s component catalogue. The tests render the same set for Bloom, Mono and Volt in light and dark mode, then compare those renders with the six [reference screenshots](apps/studio/src/screenshotTestDefaultDebug/reference/dev/marketkit/studio/screenshot/SharedComponentsScreenshotKt). No emulator is needed.
@@ -108,10 +123,10 @@ The [Android checks workflow](.github/workflows/android.yml) runs on pull reques
 
 ## Verify changes
 
-Run the unit tests and Android lint from the repository root.
+Run the token checks, unit tests and Android lint from the repository root.
 
 ```sh
-./gradlew :design-system:tokens:test :apps:store:testDebugUnitTest :apps:studio:testDebugUnitTest
+./gradlew :design-system:tokens:check :apps:store:testDebugUnitTest :apps:studio:testDebugUnitTest
 ./gradlew :apps:store:lintDebug :apps:studio:lintDebug
 ```
 

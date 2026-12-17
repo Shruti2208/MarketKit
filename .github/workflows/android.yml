@@ -40,9 +40,9 @@ jobs:
       - name: Compare shared component screenshots
         run: ./gradlew :apps:studio:testDebugScreenshotTestDefaultTestSuite
 
-      - name: Run unit tests and Android lint
+      - name: Check brand colours, run unit tests and Android lint
         run: |
-          ./gradlew :design-system:tokens:test \
+          ./gradlew :design-system:tokens:check \
             :apps:store:testDebugUnitTest :apps:studio:testDebugUnitTest \
             :apps:store:lintDebug :apps:studio:lintDebug
 
