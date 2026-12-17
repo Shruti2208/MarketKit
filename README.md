@@ -140,6 +140,21 @@ The [API baseline](design-system/components/api/components.api) records the publ
 
 The comparison also runs as part of the component module’s `check` task and the Android checks workflow.
 
+## Store component lint rules
+
+Use shared components from `dev.marketkit.components` so Store controls follow the active brand. The Store flags two direct Material or Material 3 calls.
+
+| Direct call | Shared component |
+| --- | --- |
+| `Button` | `MkButton` |
+| `OutlinedTextField` | `MkTextField` |
+
+Run the rule tests and check the Store from the repository root.
+
+```sh
+./gradlew :tooling:lint:test :apps:store:lintDebug
+```
+
 ## Verify changes
 
 Run the token checks, unit tests and Android lint from the repository root.

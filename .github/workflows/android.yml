@@ -45,7 +45,7 @@ jobs:
 
       - name: Check brand colours, run unit tests and Android lint
         run: |
-          ./gradlew :design-system:tokens:check \
+          ./gradlew :design-system:tokens:check :tooling:lint:test \
             :apps:store:testDebugUnitTest :apps:studio:testDebugUnitTest \
             :apps:store:lintDebug :apps:studio:lintDebug
 
@@ -59,4 +59,5 @@ jobs:
             apps/studio/build/intermediates/debug/testDebugScreenshotTestDefaultTestSuite/results/
             apps/store/build/reports/
             design-system/tokens/build/reports/
+            tooling/lint/build/reports/
           if-no-files-found: ignore

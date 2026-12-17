@@ -98,3 +98,7 @@ The six brand colour palettes now live in `design-system/tokens/brand-colors.jso
 ## Step 13 handoff
 
 The shared component library has a tracked API baseline generated from its compiled release classes. Gradle compares the public binary signatures during the module’s `check` task and in GitHub Actions. The README explains how to review the diff and update the baseline deliberately.
+
+## Step 14 handoff
+
+The Store runs two custom lint rules. Direct Material and Material 3 calls to `Button` and `OutlinedTextField` produce warnings pointing to `MkButton` and `MkTextField`. Both rules resolve the called function, so import aliases are covered and unrelated functions with the same name are allowed. The Android checks workflow runs the detector’s unit tests alongside Store lint.

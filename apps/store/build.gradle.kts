@@ -26,6 +26,7 @@ android {
 
 dependencies {
     implementation(project(":design-system:components"))
+    lintChecks(project(":tooling:lint"))
     implementation(libs.activity.compose)
     implementation(libs.compose.preview)
     debugImplementation(libs.compose.tooling)
