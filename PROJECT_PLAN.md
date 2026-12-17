@@ -86,3 +86,7 @@ Browse components opens the Studio catalogue from the existing sampler. Search c
 ## Step 10 handoff
 
 The local [MarketKit MCP server](tooling/mcp-server/README.md) gives coding agents read-only access to the nine shared components, Kotlin API examples, semantic token guidance and accessibility notes. Its tests compare the metadata with Kotlin and call the tools over stdio. The Studio delivery summary preview demonstrates a screen built with the components found through the server.
+
+## Step 11 handoff
+
+Six screenshot tests compare Studio’s nine shared component examples across Bloom, Mono and Volt in light and dark mode. Gradle renders them with Android’s Compose Preview screenshot engine, so local comparison does not require an emulator. The Android checks workflow runs the visual comparisons, existing unit tests and Android lint and uploads their reports. The README explains how to review differences and update the reference images after intentional design changes.

@@ -87,6 +87,25 @@ Select the **debug** build variant, open a preview file, then choose **Split** o
 
 The shared modules layer from [tokens](design-system/tokens) through [foundation](design-system/foundation) to [components](design-system/components). Both apps consume the component library. Screen previews live in `src/debug`, and tests follow their feature packages in `src/test` and `src/androidTest`.
 
+## Shared component screenshot tests
+
+The visual checks reuse all nine examples from Studio’s component catalogue. The tests render the same set for Bloom, Mono and Volt in light and dark mode, then compare those renders with the six [reference screenshots](apps/studio/src/screenshotTestDefaultDebug/reference/dev/marketkit/studio/screenshot/SharedComponentsScreenshotKt). No emulator is needed.
+
+1. **Compare the screenshots.** Run the check below from the repository root. GitHub Actions uses JDK 25 on Apple Silicon macOS to match the environment used for the reference screenshots.
+
+   ```sh
+   ./gradlew :apps:studio:testDebugScreenshotTestDefaultTestSuite
+   ```
+
+2. **Review any differences.** Open `apps/studio/build/reports/tests/testDebugScreenshotTestDefaultTestSuite/index.html`. The report identifies the changed theme, and the image files in `apps/studio/build/intermediates/debug/testDebugScreenshotTestDefaultTestSuite/results/` show the current render and the difference.
+3. **Update the references for an intentional change.** Review the differences, then run the update command and commit the updated images with the UI change.
+
+   ```sh
+   ./gradlew :apps:studio:updateDebugScreenshotTestDefaultTestSuite
+   ```
+
+The [Android checks workflow](.github/workflows/android.yml) runs on pull requests and pushes to `main`. It compares the screenshots, runs unit tests and Android lint, and makes the reports available under **Artifacts → android-check-reports**.
+
 ## Verify changes
 
 Run the unit tests and Android lint from the repository root.

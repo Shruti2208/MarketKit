@@ -1,0 +1,59 @@
+name: Android checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Unit tests, lint and shared component screenshots
+    # Match the Apple Silicon host used to render the reference images.
+    runs-on: macos-26
+    timeout-minutes: 35
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
+
+      - name: Compare shared component screenshots
+        run: ./gradlew :apps:studio:testDebugScreenshotTestDefaultTestSuite
+
+      - name: Run unit tests and Android lint
+        run: |
+          ./gradlew :design-system:tokens:test \
+            :apps:store:testDebugUnitTest :apps:studio:testDebugUnitTest \
+            :apps:store:lintDebug :apps:studio:lintDebug
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-check-reports
+          path: |
+            apps/studio/build/reports/
+            apps/studio/build/intermediates/debug/testDebugScreenshotTestDefaultTestSuite/results/
+            apps/store/build/reports/
+            design-system/tokens/build/reports/
+          if-no-files-found: ignore

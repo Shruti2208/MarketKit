@@ -18,6 +18,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    testOptions {
+        screenshotTests.create("screenshotTest") {
+            engineVersion = libs.versions.composeScreenshot.get()
+            targetVariants.add("debug")
+            dependencies {
+                implementation(libs.compose.tooling)
+                implementation(libs.compose.screenshot.validation)
+            }
+        }
+    }
     buildFeatures {
         compose = true
         buildConfig = true
