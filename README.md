@@ -121,6 +121,25 @@ The visual checks reuse all nine examples from Studio’s component catalogue. T
 
 The [Android checks workflow](.github/workflows/android.yml) runs on pull requests and pushes to `main`. It compares the screenshots, runs unit tests and Android lint, and makes the reports available under **Artifacts → android-check-reports**.
 
+## Shared component API compatibility
+
+The [API baseline](design-system/components/api/components.api) records the public binary signatures from the release build of the shared component library.
+
+1. **Check a change.** Run the command below from the repository root. Gradle compares the compiled library with the saved signatures and shows a diff when they change.
+
+   ```sh
+   ./gradlew :design-system:components:checkComponentApi
+   ```
+
+2. **Review the diff.** Removing a function or changing its compiled signature can break apps built against the previous version. Additions also appear in the diff. This check covers compiled signatures. Changes to behaviour or Kotlin named arguments need separate review.
+3. **Update the baseline after review.** For an intended API change, run the command below and commit the updated baseline with the code change.
+
+   ```sh
+   ./gradlew :design-system:components:updateComponentApi
+   ```
+
+The comparison also runs as part of the component module’s `check` task and the Android checks workflow.
+
 ## Verify changes
 
 Run the token checks, unit tests and Android lint from the repository root.

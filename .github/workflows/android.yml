@@ -37,6 +37,9 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
 
+      - name: Check the shared component API
+        run: ./gradlew :design-system:components:checkComponentApi
+
       - name: Compare shared component screenshots
         run: ./gradlew :apps:studio:testDebugScreenshotTestDefaultTestSuite
 

@@ -94,3 +94,7 @@ Six screenshot tests compare Studio’s nine shared component examples across Bl
 ## Step 12 handoff
 
 The six brand colour palettes now live in `design-system/tokens/brand-colors.json`. Gradle validates the palette shape and RGB values, generates the Kotlin used by Compose, and catches stale or missing generated output during the token module’s `check` task. The README walks through a colour change in MarketKit Studio. The existing palettes, typography, spacing and shapes retain their original values.
+
+## Step 13 handoff
+
+The shared component library has a tracked API baseline generated from its compiled release classes. Gradle compares the public binary signatures during the module’s `check` task and in GitHub Actions. The README explains how to review the diff and update the baseline deliberately.
