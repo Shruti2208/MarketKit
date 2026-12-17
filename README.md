@@ -15,6 +15,10 @@ The screenshots below are from the Android emulator. Select one to see it full s
 
 Studio also includes an [interactive sampler](docs/screenshots/studio/comparison.png) for the shared form, badge and button states.
 
+## Figma component mapping
+
+The [MkButton mapping](docs/figma/mk-button.md) shows how Figma choices for emphasis, size, state and label translate into Compose, with examples you can compare in Studio.
+
 ## MarketKit MCP
 
 Coding agents can search the nine shared Compose components and look up Kotlin APIs, usage examples, semantic tokens and accessibility guidance.

@@ -102,3 +102,7 @@ The shared component library has a tracked API baseline generated from its compi
 ## Step 14 handoff
 
 The Store runs two custom lint rules. Direct Material and Material 3 calls to `Button` and `OutlinedTextField` produce warnings pointing to `MkButton` and `MkTextField`. Both rules resolve the called function, so import aliases are covered and unrelated functions with the same name are allowed. The Android checks workflow runs the detector’s unit tests alongside Store lint.
+
+## Step 15 handoff
+
+The MkButton mapping documents how a single Figma component set maps its emphasis, size, state and label to the shared Compose API. The guide links to Studio’s live examples and provides Compose snippets. Connecting a live Dev Mode snippet requires the component set’s Figma link.
