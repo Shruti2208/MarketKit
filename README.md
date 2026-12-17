@@ -1,17 +1,33 @@
 # MarketKit Android
 
-MarketKit is a fictional, multi-brand commerce platform built with Kotlin and Jetpack Compose. Bloom, Mono and Volt share one design system across light and dark appearances.
+MarketKit is a fictional commerce platform built with Kotlin and Jetpack Compose. Its two Android apps share the same components across Bloom, Mono and Volt in light and dark mode.
 
-- **Studio** is an interactive sample of buttons, text fields, cards and badges. Switch brand and appearance without leaving the preview.
-- **Store** has a native Home screen for each brand, with promotions, categories, featured products, saved products and a dedicated Basket. Its Catalogue supports search, filters, sorting and quick add. Product Details adds a photo gallery, availability, quantity selection and a basket action. Basket supports quantity changes, removal, estimated delivery and totals for each brand. Checkout validates sample delivery details and places a simulated order. Order Confirmation shows the demo reference and the reviewed items, delivery and total. Settings lets shoppers switch storefronts and appearance and find accessibility and version information.
+## Studio component catalogue
 
-Store Home captures for [Bloom](docs/screenshots/store/bloom-home.png), [Mono](docs/screenshots/store/mono-home.png), and [Volt](docs/screenshots/store/volt-home.png). The [Catalogue](docs/screenshots/catalogue), [Product Details](docs/screenshots/details), [Basket](docs/screenshots/basket), [Checkout](docs/screenshots/checkout), [Order Confirmation](docs/screenshots/confirmation) and [Store Settings](docs/screenshots/settings) captures show all three brands in light and dark mode.
+Open **MarketKit Studio → Browse components** to explore the nine shared components. Search by name or use case, such as `basket count`, or narrow the list with a category filter. Expand an entry for a live example, usage notes and API parameters. The theme control switches brand and appearance while keeping you in the catalogue.
 
-![Bloom, Mono and Volt in light and dark appearances on the Android emulator](docs/screenshots/studio/comparison.png)
+The screenshots below are from the Android emulator. Select one to see it full size.
 
-## Run the project
+| Appearance | Bloom | Mono | Volt |
+| --- | --- | --- | --- |
+| Light | <a href="docs/screenshots/studio-catalogue/bloom-light.png"><img src="docs/screenshots/studio-catalogue/bloom-light.png" alt="Bloom component catalogue in light mode" width="220"></a> | <a href="docs/screenshots/studio-catalogue/mono-light.png"><img src="docs/screenshots/studio-catalogue/mono-light.png" alt="Mono component catalogue in light mode" width="220"></a> | <a href="docs/screenshots/studio-catalogue/volt-light.png"><img src="docs/screenshots/studio-catalogue/volt-light.png" alt="Volt component catalogue in light mode" width="220"></a> |
+| Dark | <a href="docs/screenshots/studio-catalogue/bloom-dark.png"><img src="docs/screenshots/studio-catalogue/bloom-dark.png" alt="Bloom component catalogue in dark mode" width="220"></a> | <a href="docs/screenshots/studio-catalogue/mono-dark.png"><img src="docs/screenshots/studio-catalogue/mono-dark.png" alt="Mono component catalogue in dark mode" width="220"></a> | <a href="docs/screenshots/studio-catalogue/volt-dark.png"><img src="docs/screenshots/studio-catalogue/volt-dark.png" alt="Volt component catalogue in dark mode" width="220"></a> |
 
-Open the repository in Android Studio with JDK 17 and Android SDK platform 37 installed. Select **store** or **studio** in Android Studio, or build and install from the terminal with an emulator or device connected.
+Studio also includes an [interactive sampler](docs/screenshots/studio/comparison.png) for the shared form, badge and button states.
+
+## Store
+
+MarketKit Store demonstrates the design system in a shopping flow. Browse or search the catalogue, open product details, add items to your brand’s basket and place a demo order. Checkout uses sample delivery details and simulated payment. Settings saves the current storefront and appearance.
+
+| Bloom | Mono | Volt |
+| --- | --- | --- |
+| <a href="docs/screenshots/store/bloom-home.png"><img src="docs/screenshots/store/bloom-home.png" alt="Bloom Store Home" width="220"></a> | <a href="docs/screenshots/store/mono-home.png"><img src="docs/screenshots/store/mono-home.png" alt="Mono Store Home" width="220"></a> | <a href="docs/screenshots/store/volt-home.png"><img src="docs/screenshots/store/volt-home.png" alt="Volt Store Home" width="220"></a> |
+
+More Store screenshots are available for [Catalogue](docs/screenshots/catalogue), [Product Details](docs/screenshots/details), [Basket](docs/screenshots/basket), [Checkout](docs/screenshots/checkout), [Order Confirmation](docs/screenshots/confirmation) and [Settings](docs/screenshots/settings).
+
+## Run locally
+
+Open the repository in Android Studio with JDK 17, Android SDK platform 37 and Build Tools 36 installed. The apps run on Android 8.0 (API 26) or newer. Select **store** or **studio** in Android Studio, or install either app from the terminal with an emulator or device connected.
 
 ```sh
 ./gradlew :apps:store:installDebug
@@ -20,9 +36,14 @@ Open the repository in Android Studio with JDK 17 and Android SDK platform 37 in
 
 ### Android Studio previews
 
-Select the **debug** build variant, open [StoreScreenPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/StoreScreenPreviews.kt), [ProductDetailsPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/ProductDetailsPreviews.kt), [BasketPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/BasketPreviews.kt), [CheckoutPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/CheckoutPreviews.kt), [OrderConfirmationPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/OrderConfirmationPreviews.kt), [StoreSettingsPreviews.kt](apps/store/src/debug/kotlin/dev/marketkit/store/preview/StoreSettingsPreviews.kt) or [StudioScreenPreviews.kt](apps/studio/src/debug/kotlin/dev/marketkit/studio/preview/StudioScreenPreviews.kt), and choose **Split** or **Design**. Each screen has six Compose previews covering Bloom, Mono and Volt in light and dark mode. Run the Store app to try search, filters and basket interactions.
+Select the **debug** build variant, open a preview file, then choose **Split** or **Design**. Each screen has six Compose previews covering Bloom, Mono and Volt in light and dark mode.
 
-### Source layout
+| App | Preview files |
+| --- | --- |
+| Studio | [Component catalogue](apps/studio/src/debug/kotlin/dev/marketkit/studio/preview/ComponentCataloguePreviews.kt), [Sampler](apps/studio/src/debug/kotlin/dev/marketkit/studio/preview/StudioScreenPreviews.kt) |
+| Store | [Home and Catalogue](apps/store/src/debug/kotlin/dev/marketkit/store/preview/StoreScreenPreviews.kt), [Product Details](apps/store/src/debug/kotlin/dev/marketkit/store/preview/ProductDetailsPreviews.kt), [Basket](apps/store/src/debug/kotlin/dev/marketkit/store/preview/BasketPreviews.kt), [Checkout](apps/store/src/debug/kotlin/dev/marketkit/store/preview/CheckoutPreviews.kt), [Order Confirmation](apps/store/src/debug/kotlin/dev/marketkit/store/preview/OrderConfirmationPreviews.kt), [Settings](apps/store/src/debug/kotlin/dev/marketkit/store/preview/StoreSettingsPreviews.kt) |
+
+## Source layout
 
 | Location | What belongs there |
 | --- | --- |
@@ -36,8 +57,24 @@ Select the **debug** build variant, open [StoreScreenPreviews.kt](apps/store/src
 | [Store `product/`](apps/store/src/main/kotlin/dev/marketkit/store/product) | Product UI shared by Home and Catalogue |
 | [Store `navigation/`](apps/store/src/main/kotlin/dev/marketkit/store/navigation) | Routes, bottom navigation and app-level dialogs |
 | [Store `state/`](apps/store/src/main/kotlin/dev/marketkit/store/state) and [`data/`](apps/store/src/main/kotlin/dev/marketkit/store/data) | App state, actions and local product data |
+| [Studio `catalogue/`](apps/studio/src/main/kotlin/dev/marketkit/studio/catalogue) | Component search, usage notes and live examples |
 | [Studio `ui/`](apps/studio/src/main/kotlin/dev/marketkit/studio/ui) | Studio screen and interactive component sampler |
 
-Tests follow their feature packages in `src/test` and `src/androidTest`. Screen previews live in `src/debug`. Both apps share the existing Gradle modules in `design-system/tokens`, `design-system/foundation` and `design-system/components`.
+The shared modules layer from [tokens](design-system/tokens) through [foundation](design-system/foundation) to [components](design-system/components). Both apps consume the component library. Screen previews live in `src/debug`, and tests follow their feature packages in `src/test` and `src/androidTest`.
 
-See the [project plan](PROJECT_PLAN.md) for the current scope and verification commands. Original code is licensed under [Apache 2.0](LICENSE). See [asset provenance](docs/asset-provenance.md) for artwork and screenshot details.
+## Verify changes
+
+Run the unit tests and Android lint from the repository root.
+
+```sh
+./gradlew :design-system:tokens:test :apps:store:testDebugUnitTest :apps:studio:testDebugUnitTest
+./gradlew :apps:store:lintDebug :apps:studio:lintDebug
+```
+
+With an emulator or device connected, run the UI tests for both apps.
+
+```sh
+./gradlew :apps:store:connectedDebugAndroidTest :apps:studio:connectedDebugAndroidTest
+```
+
+See the [project plan](PROJECT_PLAN.md) for milestone scope and verification notes. Original code is licensed under [Apache 2.0](LICENSE). See [asset provenance](docs/asset-provenance.md) for artwork and screenshot details.

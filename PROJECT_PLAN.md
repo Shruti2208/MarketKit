@@ -76,3 +76,9 @@ Continue shopping and system Back return to the active storefront Home. `OrderCo
 Store Settings opens from the Store navigation bar. It reuses the existing saved storefront and appearance preferences, updates the current theme immediately and returns to the screen that opened it. The Store app and shared design-system versions come from their respective build metadata. The accessibility section explains text scaling, TalkBack and where Android keeps those settings.
 
 `StoreSettingsPreviews.kt` defines six Compose previews for Bloom, Mono and Volt in light and dark mode.
+
+## Step 9 handoff
+
+Browse components opens the Studio catalogue from the existing sampler. Search covers the names and use cases of all nine current shared components. Category filters refine the results, and each entry includes a live example, usage notes and API parameters. Theme changes apply across Studio, and navigating back restores the sampler’s state.
+
+`ComponentCataloguePreviews.kt` defines six Compose previews for Bloom, Mono and Volt in light and dark mode.
